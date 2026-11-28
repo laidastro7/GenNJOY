@@ -80,7 +80,7 @@ gennjoy
 * Option [4] & [5]: Execute NJOY processing (Generates ACE files and updates xsdir).
 * Option [6]: Convert the generated ACE libraries into an HDF5 library for OpenMC.
 * Option [7]: Generate Covariance Matrices (MF33, MF31, MF35) and cross-section correlation plots. The energy groups are taken from `inputs/groups.i`, or chosen at the prompt and written to it: a well-known structure (CASMO-2 to CASMO-70, SCALE-44, MPACT-51/60/69, XMAS-172, VITAMIN-J-175, SCALE-252, TRIPOLI-315, SHEM-361) or a custom number of groups equally spaced in lethargy.
-* Option [8]: Create Perturbed HDF5 Libraries by specifying the isotope, the reaction MTs and the perturbation percentage; one perturbed library is written per energy group of `inputs/groups.i` (sub-folder with the perturbed HDF5 file(s), a `cross_sections.xml` and the verification report).
+* Option [8]: Create Perturbed HDF5 Libraries for sensitivity analysis: choose the isotope, the reaction MTs, the energy range (every group of `inputs/groups.i`, selected groups, or the whole range for integral sensitivities), the perturbation size and the signs (+p and −p for central differences in one run). One verified library per reaction, group and sign is written (sub-folder with the perturbed HDF5 file(s), a `cross_sections.xml` with relative paths and the verification report), listed in `manifest.csv`; the group structure is checked against the covariance matrices of option 7.
 * Option [9]: Help, a step-by-step guide of every option (questions, input files, outputs, next step). The same guide is printed by `gennjoy --help` (or `gennjoy --help 4` for one option) and is available as [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
 * Option [0]: Exit.
 

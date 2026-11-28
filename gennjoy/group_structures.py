@@ -299,10 +299,11 @@ def _ask(prompt, default=""):
     return ans if ans else default
 
 
-def choose_interactively(groups_path):
+def choose_interactively(groups_path, allow_njoy=True):
     """
-    Option 7: choose the energy groups. Returns (ign, groups_text): ign = 1 with the text of
-    groups_path (written here if a new structure is chosen), or ign = 19 (NJOY built-in groups).
+    Options 7 and 8: choose the energy groups. Returns (ign, groups_text): ign = 1 with the
+    text of groups_path (written here if a new structure is chosen), or ign = 19 (NJOY
+    built-in groups, offered only with allow_njoy=True).
     """
     groups_path = Path(groups_path)
     current = None
@@ -321,26 +322,27 @@ def choose_interactively(groups_path):
     print(f"    1 = Use the existing inputs/groups.i ({cur_txt})")
     print("    2 = Well-known structure (SCALE-44, CASMO-70, XMAS-172, ...)")
     print("    3 = Custom: number of groups, equally spaced in lethargy")
-    print("    4 = NJOY built-in structure (ign=19, inputs/groups.i not used)")
-    print("    Options 2 and 3 write inputs/groups.i (the previous file is kept as groups.i.bak);")
-    print("    option 8 (perturbed libraries) uses the same file.")
+    if allow_njoy:
+        print("    4 = NJOY built-in structure (ign=19, inputs/groups.i not used)")
+    print("    2 and 3 write inputs/groups.i (the previous file is kept as groups.i.bak);")
+    print("    options 7 (covariances) and 8 (perturbed libraries) both use this file.")
     default = "1" if current else "2"
     while True:
         c = _ask(f"[?] Enter option [Default: {default}]: ", default).lower()
         c = {"y": "1", "yes": "1", "n": "4", "no": "4"}.get(c, c)      # answers of older versions
         if c == "1":
             if not current:
-                print(f"    [-] {groups_path} is missing or unreadable; choose 2, 3 or 4.")
+                print(f"    [-] {groups_path} is missing or unreadable; choose another option.")
                 continue
             return 1, groups_path.read_text(encoding="utf-8")
-        if c == "4":
+        if c == "4" and allow_njoy:
             return 19, ""
         if c == "2":
             bnds = _choose_known()
         elif c == "3":
             bnds = _choose_custom()
         else:
-            print("    [-] Please enter 1, 2, 3 or 4.")
+            print(f"    [-] Please enter 1, 2, 3{' or 4' if allow_njoy else ''}.")
             continue
         if bnds is None:
             continue

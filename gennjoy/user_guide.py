@@ -200,34 +200,49 @@ Result (gennjoy/data/covariance_matrices/)
     "8": ("Create perturbed HDF5 library (sensitivity analysis)", """\
 What it does
   Writes copies of one nuclide of the HDF5 library (option 6) in which one reaction
-  is multiplied by (1 + p/100) in one energy group, one copy per group of
-  gennjoy/inputs/groups.i. Run OpenMC with each copy to obtain the sensitivity of
-  your result to that reaction, group by group.
+  is multiplied by (1 + p/100) in one energy group (or over the whole energy range),
+  one copy per reaction, group and sign. Run OpenMC with each copy to obtain the
+  sensitivity of your result to that reaction, group by group.
 
-Questions
+Questions (q at any question = back to the menu)
   * HDF5 library folder (Enter = gennjoy/data/hdf5_library)
-  * Nuclide (list shown), reactions (MT numbers, list shown), percentage (e.g. 1 or -1)
+  * Nuclide (list shown; a misspelt name is asked again)
+  * Reactions (list shown): 1 = all of them, 2 = main reactions (default: 2, 4, 16, 18,
+    102, 452, 1018 among those available), 3 = MT numbers typed by the user
+  * Energy range: 1 = every group of inputs/groups.i, 2 = selected groups (e.g. 1-10, 25),
+    3 = whole energy range (one library per reaction, integral sensitivity)
+  * For 1 and 2, the group structure: the existing inputs/groups.i (its number of
+    groups is shown), a well-known structure or a custom one (as in option 7). If
+    covariance matrices of this nuclide exist (option 7), their groups are compared and a
+    difference is reported: sensitivities and covariances must share the same groups.
+  * p in % (Enter = 10 % per group, 2 % for the whole range) and the signs:
+    1 = +p and -p (default, central differences), 2 = +p only, 3 = -p only
   * For MT=2 of a nuclide with S(alpha,beta) data (e.g. H1 in water): also perturb the
     thermal scattering cross sections below their upper energy? (Enter = yes)
+  * Before starting: the number of libraries, the disk space they need and the free
+    space are shown; existing folders can be replaced, kept or the run cancelled.
 
 Reactions
   * Cross sections: the MT is applied to the reactions OpenMC actually uses
     (e.g. MT=4 -> inelastic levels MT=51-91; MT=18 -> MT=18 or MT=19/20/21/38).
   * nu-bar: MT=452 (total), 455 (delayed), 456 (prompt), as a function of the
     incident energy. Prompt fission spectrum: MT=1018, as a function of the outgoing
-    energy, renormalised to 1.
+    energy, renormalised to 1 (not available for the whole range: no effect).
 
 Result (gennjoy/data/hdf5_perturbed_library/)
-  One folder per MT and group, e.g. U238_MT102_G25_1.0pct/, with the perturbed HDF5
-  file(s), a cross_sections.xml (perturbed file + every other file of the original
-  library) and perturbation_report.json (what was changed and the verification:
-  ratio 1 + p/100 inside the group, data unchanged elsewhere).
+  One folder per reaction, group and sign, e.g. U238_MT102_G25_+10pct/ or
+  U235_MT452_ALL_-2pct/, with the perturbed HDF5 file(s), a cross_sections.xml
+  (perturbed file + every other file of the original library, paths relative to the
+  folder: move gennjoy/data as a whole) and perturbation_report.json (what was changed
+  and the verification: ratio 1 + p/100 inside the group, data unchanged elsewhere).
+  manifest.csv lists every library of the folder: folder, nuclide, MT, reaction,
+  group, e_low_eV, e_high_eV, percent, verified, thermal, warnings.
 
 How to compute a sensitivity
-  Run the same OpenMC model with +p % and -p % (independent seeds) and use
+  Run the same OpenMC model with the +p and -p libraries (independent seeds) and use
       S = (k+ - k-) / (2 (p/100) k0)
-  The statistical uncertainty is sqrt(s+^2 + s-^2) / (2 (p/100) k0). Choose p large
-  enough that k+ - k- is much larger than the uncertainty of k (e.g. 10 % per group).
+  The statistical uncertainty is sqrt(s+^2 + s-^2) / (2 (p/100) k0). p must be large
+  enough for k+ - k- to be much larger than the uncertainty of k (10 % per group).
   Combine S with the covariance matrices of option 7 (sandwich rule, var(k)/k^2 = S^T C S).
 
 From Python (no prompts)
@@ -244,7 +259,7 @@ TROUBLESHOOTING = """\
   * "openmc-ace-to-hdf5 not found": activate the environment where OpenMC is installed.
   * A nuclide fails in option 4: see its NJOY output in gennjoy/data/njoy_input_decks/
     and execution_njoy.log; the other nuclides are not affected.
-  * Option 8 says "no data in this group": the reaction is zero there (e.g. below a
+  * Option 8 says "no data in this range": the reaction is zero there (e.g. below a
     threshold); nothing is written for that group.
   * Questions, bugs: https://github.com/laidastro7/GenNJOY/issues
 """

@@ -366,7 +366,8 @@ def verify_fission_quantity(o, p, mt, e_low, e_high, f, rtol=1e-9):
             ei = np.max(np.abs(yb[nz] / ya[nz] - (1 + f))) if nz.any() else 0.0
         else:
             ei = np.max(np.abs(yb[nz] / ya[nz] - 1)) if nz.any() else 0.0
-        eo = np.max(np.abs(yb[outside] - ya[outside]) / np.maximum(ya[outside], 1e-300))
+        eo = np.max(np.abs(yb[outside] - ya[outside]) / np.maximum(ya[outside], 1e-300)) \
+            if outside.any() else 0.0
         ok = ei <= rtol and eo <= rtol
         checks.append(("ok " if ok else "FAIL ") + f"{name}: ratio {'1+f' if perturbed else '1'} inside "
                       f"(max dev {ei:.1e}), unchanged outside (max {eo:.1e})")
@@ -387,7 +388,7 @@ def verify_fission_quantity(o, p, mt, e_low, e_high, f, rtol=1e-9):
             ratio_check("total nu (OpenMC 'total_nu')", to, tp, True)
         else:
             yt0, yt1 = _evaluate(to, g), _evaluate(tp, g)
-            checks.append(f"info total nu change inside the group: {np.max(np.abs(yt1[inside] / yt0[inside] - 1)):.3e} (relative)")
+            checks.append(f"info total nu change inside the group: {(np.max(np.abs(yt1[inside] / yt0[inside] - 1)) if inside.any() else 0.0):.3e} (relative)")
     return checks
 
 

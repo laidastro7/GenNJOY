@@ -1,187 +1,70 @@
-import os
+"""
+Option 8 of GenNJOY: perturbed HDF5 libraries for sensitivity analysis.
+
+One library is written per (reaction, energy group, sign) in
+gennjoy/data/hdf5_perturbed_library/<nuclide>_MT<mt>_G<g>_<+|-><p>pct/ (or _ALL_ for a
+perturbation of the whole energy range), with a cross_sections.xml (paths relative to
+the folder) and perturbation_report.json. manifest.csv lists every library of the folder.
+The perturbation itself is gennjoy.perturbation.write_perturbed_library.
+"""
+import csv
+import json
+import re
+import shutil
+import textwrap
+from pathlib import Path
+
 import numpy as np
 
 try:
     from gennjoy import fission_perturbation as fp
     from gennjoy import perturbation as P
+    from gennjoy import group_structures as GS
 except ImportError:  # running as a script from the package folder
     import fission_perturbation as fp
     import perturbation as P
+    import group_structures as GS
 
-def create_perturbed_library():
-    print("\n" + "="*60)
-    print(" 🛠️  GenNJOY Exact Perturbation Module (Option 8)")
-    print("="*60)
-    
-    try:
-        import openmc.data
-    except ImportError:
-        print("[-] Error: OpenMC library is required for accurate HDF5 parsing.")
-        print("    Please ensure your OpenMC environment is activated.")
-        return
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_HDF5_DIR = BASE_DIR / "data" / "hdf5_library"
+PERT_DIR = BASE_DIR / "data" / "hdf5_perturbed_library"
+GROUPS_FILE = BASE_DIR / "inputs" / "groups.i"
+COV_CSV_DIR = BASE_DIR / "data" / "covariance_matrices" / "csv"
 
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    
-    # =========================================================
-    # 1. Confirm or change the default library directory path
-    # =========================================================
-    default_hdf5_dir = os.path.join(base_dir, 'data', 'hdf5_library')
-    print(f"\n[?] Default HDF5 library directory:\n    {default_hdf5_dir}")
-    custom_dir = input("    Press [Enter] to use default, or type a custom path: ").strip()
-    
-    hdf5_dir = custom_dir if custom_dir else default_hdf5_dir
-    
-    if not os.path.exists(hdf5_dir):
-        print(f"[-] Error: The directory '{hdf5_dir}' does not exist.")
-        return
+DEFAULT_PCT_GROUPS = 10.0      # per group: large enough for k+ - k- to stand out of the noise
+DEFAULT_PCT_WHOLE = 2.0        # whole energy range (integral sensitivity)
+# main reactions for a reactor S/U study: elastic, inelastic, (n,2n), fission, capture, nu-bar, chi
+MAIN_MTS = [2, 4, 16, 18, 102, 452, 1018]
 
-    pert_dir = os.path.join(base_dir, 'data', 'hdf5_perturbed_library')
-    os.makedirs(pert_dir, exist_ok=True)
-    
-    orig_xml = os.path.join(hdf5_dir, 'cross_sections.xml')
+MANIFEST_FIELDS = ["folder", "nuclide", "mt", "reaction", "group", "e_low_eV", "e_high_eV",
+                   "percent", "verified", "thermal", "warnings"]
 
-    # =========================================================
-    # 2. Read and display available isotopes
-    # =========================================================
-    try:
-        available_files = [f for f in os.listdir(hdf5_dir) if f.endswith('.h5')]
-        available_isotopes = sorted([os.path.splitext(f)[0] for f in available_files])
-    except Exception as e:
-        print(f"[-] Error reading directory: {e}")
-        return
-        
-    if not available_isotopes:
-        print(f"[-] Error: No HDF5 (.h5) isotope files found in {hdf5_dir}.")
-        return
-        
-    print("\n[*] Available Isotopes:")
-    formatted_list = ", ".join(available_isotopes)
-    print(f"    [ {formatted_list} ]")
 
-    isotope = input("\n[?] Enter the target isotope from the list above: ").strip()
-    orig_h5 = os.path.join(hdf5_dir, f"{isotope}.h5")
-    
-    if not os.path.exists(orig_h5):
-        print(f"[-] Error: Library for '{isotope}' not found.")
-        return
+class _Cancel(Exception):
+    pass
 
-    if isotope.startswith('c_') and ('_in_' in isotope):
-        print(f"[-] Error: '{isotope}' is a Thermal Scattering library, not an incident neutron library.")
-        print("    Perturbation is currently supported for incident neutron libraries only.")
-        return
 
-    # =========================================================
-    # 3. Load isotope and list the reactions that can be perturbed
-    # =========================================================
-    print(f"\n[*] Scanning {isotope} for available neutron reactions via OpenMC Engine...")
-    try:
-        nuc_test = openmc.data.IncidentNeutron.from_hdf5(orig_h5)
-    except Exception as e:
-        print(f"[-] Failed to load {orig_h5}: {e}")
-        return
+def _ask(prompt, default=""):
+    ans = input(prompt).strip()
+    if ans.lower() in ("q", "quit"):
+        raise _Cancel
+    return ans if ans else default
 
-    options = P.perturbable_mts(nuc_test)
-    print("-" * 70)
-    print(f" Reactions of {isotope} that can be perturbed (data used by OpenMC in transport):")
-    print("-" * 70)
-    for mt, comps in options.items():
-        name = P.REACTION_LABELS.get(mt, fp.NU_MTS.get(mt, "reaction"))
-        if comps == [mt]:
-            acts = "" if mt not in (fp.CHI_MT,) else " (outgoing energy, renormalised)"
-        else:
-            acts = f" -> applied to MT {_compact(comps)}"
-        red = " [redundant sum]" if mt in nuc_test.reactions and nuc_test.reactions[mt].redundant else ""
-        print(f"    MT = {mt:<5} | {name}{red}{acts}")
-    print("-" * 70)
-    valid_mts = list(options)
 
-    # =========================================================
-    # 4. Multiple MT Input & Perturbation Percentage
-    # =========================================================
-    while True:
-        try:
-            mt_input = input("\n[?] Enter the MT numbers separated by commas (e.g., 2, 4, 18, 102): ").strip()
-            mt_numbers = [int(x.strip()) for x in mt_input.split(',') if x.strip()]
-            if not mt_numbers:
-                print("[-] Please enter at least one MT number.")
-                continue
-            invalid_mts = [mt for mt in mt_numbers if mt not in valid_mts]
-            if invalid_mts:
-                print(f"[-] Error: The following MT numbers cannot be perturbed: {invalid_mts}")
-                continue
-            break
-        except ValueError:
-            print("[-] Invalid format. Please enter valid integers separated by commas.")
+def _yes(prompt, default=True):
+    ans = _ask(f"{prompt} (y/n) [Default: {'y' if default else 'n'}]: ", "y" if default else "n")
+    return ans.lower().startswith("y")
 
-    while True:
-        try:
-            pert_percent = float(input("[?] Enter the perturbation percentage (e.g., 1.0 for +1%, -1.5 for -1.5%): ").strip())
-            break
-        except ValueError:
-            print("[-] Please enter a valid number.")
 
-    couple = True
-    if 2 in mt_numbers:
-        ans = input("[?] Also scale the S(alpha,beta) cross sections of this nuclide below their upper "
-                    "energy when MT=2 is perturbed? (y/n) [Default: y]: ").strip().lower()
-        couple = ans != 'n'
+def _fmt_size(nbytes):
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if nbytes < 1024 or unit == "TB":
+            return f"{nbytes:.1f} {unit}" if unit != "B" else f"{nbytes} B"
+        nbytes /= 1024.0
 
-    # =========================================================
-    # 5. Read Energy Groups Directly from inputs/groups.i
-    # =========================================================
-    group_path = os.path.join(base_dir, 'inputs', 'groups.i')
-    print("\n[*] Energy Group Structure")
-    if not os.path.exists(group_path):
-        print(f"[-] Error: File '{group_path}' not found!")
-        return
-    energy_bounds = list(P.group_bounds_from_file(group_path))
-    num_groups = len(energy_bounds) - 1
-    if num_groups < 1:
-        print("[-] Error: 'groups.i' must contain at least two energy boundaries.")
-        return
-    print(f"    [+] {num_groups} energy groups loaded from 'groups.i' "
-          f"({energy_bounds[0]:.3e} - {energy_bounds[-1]:.3e} eV)")
 
-    # =========================================================
-    # 6. One perturbed library per (MT, group)
-    # =========================================================
-    fractional_change = pert_percent / 100.0
-    n_ok = n_fail = n_empty = 0
-    for mt in mt_numbers:
-        print("\n" + "=" * 60)
-        print(f" Starting MT = {mt} ({P.REACTION_LABELS.get(mt, 'reaction')})")
-        print("=" * 60)
-        for g in range(1, num_groups + 1):
-            e_low, e_high = energy_bounds[g - 1], energy_bounds[g]
-            out = os.path.join(pert_dir, f"{isotope}_MT{mt}_G{g}_{pert_percent}pct")
-            try:
-                rep = P.write_perturbed_library(orig_xml, out, isotope, mt, e_low, e_high,
-                                                fractional_change, couple_thermal=couple, verify=True)
-            except Exception as e:
-                print(f"  [-] Group {g}: failed ({e})")
-                n_fail += 1
-                continue
-            if not rep.get("changed", True):
-                print(f"  [!] Group {g} ({e_low:.3e}-{e_high:.3e} eV): no data in this group, nothing written")
-                import shutil
-                shutil.rmtree(out, ignore_errors=True)
-                n_empty += 1
-                continue
-            ok = rep["verification"]["ok"] and all(t["verification"]["ok"] for t in rep["thermal"])
-            n_ok += ok
-            n_fail += not ok
-            extra = f", S(a,b): {', '.join(t['name'] for t in rep['thermal'])}" if rep["thermal"] else ""
-            print(f"  [{'+' if ok else '-'}] Group {g} ({e_low:.3e}-{e_high:.3e} eV): "
-                  f"{'verified' if ok else 'VERIFICATION FAILED'}{extra} -> {os.path.basename(out)}/")
-            for w in rep.get("warnings", []):
-                print(f"      [!] {w}")
-
-    print("\n" + "=" * 60)
-    print(f"[+] {n_ok} perturbed libraries written and verified, {n_empty} empty groups, {n_fail} failures")
-    print(f"    Folder: {pert_dir}")
-    print("    Each sub-folder holds the perturbed HDF5 file(s), a cross_sections.xml and")
-    print("    perturbation_report.json (targets, inserted grid points, verification).")
-    print("=" * 60)
+def _label(mt):
+    return P.REACTION_LABELS.get(mt, fp.NU_MTS.get(mt, "reaction"))
 
 
 def _compact(mts):
@@ -195,6 +78,371 @@ def _compact(mts):
         if m is not None:
             start = prev = m
     return ", ".join(out)
+
+
+def parse_group_selection(text, n_groups):
+    """'1-10, 25' -> [1, ..., 10, 25] (validated against 1..n_groups)."""
+    sel = set()
+    for part in text.replace(";", ",").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        m = re.fullmatch(r"(\d+)\s*-\s*(\d+)", part)
+        if m:
+            a, b = sorted((int(m.group(1)), int(m.group(2))))
+            sel.update(range(a, b + 1))
+        elif part.isdigit():
+            sel.add(int(part))
+        else:
+            raise ValueError(f"cannot read '{part}'")
+    bad = sorted(g for g in sel if not 1 <= g <= n_groups)
+    if bad:
+        raise ValueError(f"groups outside 1-{n_groups}: {bad[:5]}")
+    if not sel:
+        raise ValueError("no group given")
+    return sorted(sel)
+
+
+def folder_name(nuclide, mt, group, percent):
+    g = "ALL" if group == "all" else f"G{group}"
+    return f"{nuclide}_MT{mt}_{g}_{percent:+g}pct"
+
+
+# ---------------------------------------------------------------------------
+# questions
+# ---------------------------------------------------------------------------
+def _choose_library():
+    print(f"\n[?] HDF5 library folder (Enter = {DEFAULT_HDF5_DIR})")
+    while True:
+        d = Path(_ask("    Path: ", str(DEFAULT_HDF5_DIR))).expanduser()
+        if (d / "cross_sections.xml").exists():
+            return d
+        print(f"    [-] No cross_sections.xml in {d} (run option 6 first, or give another folder).")
+
+
+def _neutron_nuclides(lib):
+    names = set()
+    for e in lib.libraries:
+        if e["type"] == "neutron":
+            names.update(e["materials"])
+
+    def key(s):
+        m = re.match(r"([A-Za-z]+)(\d*)(.*)", s)
+        return (m.group(1), int(m.group(2) or 0), m.group(3)) if m else (s, 0, "")
+    return sorted(names, key=key)
+
+
+def _choose_nuclide(names):
+    print(f"\n[*] Incident-neutron nuclides of the library ({len(names)}):")
+    print(textwrap.fill("  ".join(names), width=92, initial_indent="    ", subsequent_indent="    "))
+    lower = {n.lower(): n for n in names}
+    while True:
+        ans = _ask("\n[?] Nuclide to perturb: ")
+        if ans.lower() in lower:
+            return lower[ans.lower()]
+        if ans.startswith("c_"):
+            print("    [-] Thermal-scattering tables are perturbed through MT=2 of their nuclide (e.g. H1).")
+        elif ans:
+            close = [n for n in names if n.lower().startswith(ans.lower()[:2])][:8]
+            print(f"    [-] '{ans}' is not in the library." + (f" Similar: {', '.join(close)}" if close else ""))
+
+
+def _choose_mts(nuc):
+    options = P.perturbable_mts(nuc)
+    print("-" * 74)
+    print(f" Reactions of {nuc.name} that can be perturbed (data used by OpenMC in transport):")
+    print("-" * 74)
+    for mt, comps in options.items():
+        if comps == [mt]:
+            acts = " (outgoing energy, renormalised)" if mt == fp.CHI_MT else ""
+        else:
+            acts = f" -> applied to MT {_compact(comps)}"
+        red = " [redundant sum]" if mt in nuc.reactions and nuc.reactions[mt].redundant else ""
+        print(f"    MT = {mt:<5} | {_label(mt)}{red}{acts}")
+    print("-" * 74)
+    allm = [int(m) for m in options]
+    main = [m for m in MAIN_MTS if m in options]
+    print("[*] Reactions to perturb:")
+    print(f"    1 = All the reactions listed above ({len(allm)})"
+          + (" - sums such as MT=4 and their components are both included"
+             if any(c != [m] and set(c) & set(allm) for m, c in options.items()) else ""))
+    print(f"    2 = Main reactions: {', '.join(map(str, main)) if main else 'none available'}")
+    print("    3 = Choose the MT numbers")
+    default = "2" if main else "3"
+    while True:
+        c = _ask(f"[?] Enter option [Default: {default}]: ", default)
+        if c == "1":
+            return allm
+        if c == "2" and main:
+            return main
+        if c == "3":
+            break
+        print("    [-] Please enter 1, 2 or 3." if c != "2" else "    [-] No main reaction available: choose 1 or 3.")
+    while True:
+        txt = _ask("[?] MT numbers separated by commas (e.g. 2, 102): ")
+        try:
+            mts = [int(x) for x in txt.replace(",", " ").split()]
+        except ValueError:
+            print("    [-] Please enter integers separated by commas.")
+            continue
+        bad = [m for m in mts if m not in options]
+        if not mts:
+            print("    [-] Please enter at least one MT number.")
+        elif bad:
+            print(f"    [-] Cannot be perturbed: {bad}")
+        else:
+            return list(dict.fromkeys(mts))
+
+
+def _check_covariance_groups(nuclide, bounds):
+    """Warn when the covariance matrices of option 7 use other groups. True = go on."""
+    f = COV_CSV_DIR / f"{nuclide}_group_bounds_eV.csv"
+    if not f.exists():
+        print(f"    [i] No covariance matrices of {nuclide} found (option 7): group check skipped.")
+        return True
+    try:
+        cov = np.array(sorted(float(v) for v in f.read_text().replace(",", " ").split()))
+    except ValueError:
+        return True
+    if len(cov) == len(bounds) and np.allclose(cov, bounds, rtol=1e-4):
+        print(f"    [+] Same {len(bounds) - 1} groups as the covariance matrices of {nuclide} (option 7).")
+        return True
+    print(f"    [!] The covariance matrices of {nuclide} ({f.name}) use {len(cov) - 1} groups "
+          f"({cov[0]:.3g} - {cov[-1]:.4g} eV);")
+    print(f"        these libraries would use {len(bounds) - 1} groups ({bounds[0]:.3g} - {bounds[-1]:.4g} eV).")
+    print("        Sensitivities and covariances must share the same groups for the sandwich rule:")
+    print("        choose the same structure here, or run option 7 again with this one.")
+    return _yes("    Continue anyway?", default=False)
+
+
+def _choose_energy_range(nuclide, mts):
+    """[(group, e_low, e_high)], group = 'all' (energies filled later) for the whole range."""
+    print("\n[*] Energy range of the perturbation:")
+    print("    1 = Every group of inputs/groups.i (one library per group)")
+    print("    2 = Selected groups (e.g. 1-10, 25)")
+    print("    3 = Whole energy range (one library per reaction: integral sensitivity)")
+    while True:
+        c = _ask("[?] Enter option [Default: 1]: ", "1")
+        if c in ("1", "2", "3"):
+            break
+        print("    [-] Please enter 1, 2 or 3.")
+    if c == "3":
+        if fp.CHI_MT in mts:
+            print(f"    [!] MT={fp.CHI_MT}: a spectrum scaled over its whole range is unchanged after "
+                  "renormalisation; it is skipped.")
+        return [("all", None, None)]
+
+    print()
+    GS.choose_interactively(GROUPS_FILE, allow_njoy=False)
+    bounds = np.asarray(P.group_bounds_from_file(GROUPS_FILE), dtype=float)
+    ng = len(bounds) - 1
+    print(f"    [+] {ng} groups ({bounds[0]:.3g} - {bounds[-1]:.4g} eV); group 1 is the lowest energy.")
+    if not _check_covariance_groups(nuclide, bounds):
+        raise _Cancel
+    groups = list(range(1, ng + 1))
+    if c == "2":
+        while True:
+            try:
+                groups = parse_group_selection(_ask(f"[?] Groups (1-{ng}), e.g. 1-10, 25: "), ng)
+                break
+            except ValueError as e:
+                print(f"    [-] {e}")
+        print(f"    [+] {len(groups)} groups selected: {_compact(groups)}")
+    return [(g, float(bounds[g - 1]), float(bounds[g])) for g in groups]
+
+
+def _choose_percent(whole):
+    d = DEFAULT_PCT_WHOLE if whole else DEFAULT_PCT_GROUPS
+    print("\n[*] Perturbation size p in %. The sensitivity is obtained by central differences,")
+    print("    S = (k+ - k-) / (2 (p/100) k0): p must be large enough for k+ - k- to stand out of")
+    print("    the statistical uncertainty of k. Typical values: 10 % per group, 2 % for the whole range.")
+    while True:
+        try:
+            p = abs(float(_ask(f"[?] p in % [Default: {d:g}]: ", str(d))))
+            if p == 0.0:
+                raise ValueError
+            if p > 50:
+                print("    [!] p > 50 %: the response may no longer be linear.")
+            break
+        except ValueError:
+            print("    [-] Please enter a non-zero number.")
+    print("[*] Signs:  1 = +p and -p (central differences)   2 = +p only   3 = -p only")
+    while True:
+        c = _ask("[?] Enter option [Default: 1]: ", "1")
+        if c in ("1", "2", "3"):
+            return {"1": [p, -p], "2": [p], "3": [-p]}[c]
+        print("    [-] Please enter 1, 2 or 3.")
+
+
+# ---------------------------------------------------------------------------
+# manifest
+# ---------------------------------------------------------------------------
+def update_manifest(pert_dir=PERT_DIR):
+    """Rebuild pert_dir/manifest.csv from the perturbation_report.json of every sub-folder."""
+    pert_dir = Path(pert_dir)
+    rows = []
+    for rep_file in sorted(pert_dir.glob("*/perturbation_report.json")):
+        try:
+            rep = json.loads(rep_file.read_text())
+        except (OSError, ValueError):
+            continue
+        folder = rep_file.parent.name
+        group = rep.get("group")
+        if group is None:          # folders written by older versions
+            m = re.search(r"_G(\d+)_", folder)
+            group = int(m.group(1)) if m else ("all" if "_ALL_" in folder else "")
+        ver = rep.get("verification") or {}
+        thermal = rep.get("thermal", [])
+        ok = ver.get("ok", "")
+        if ok is True and thermal:
+            ok = all(t.get("verification", {}).get("ok", False) for t in thermal)
+        mt = rep.get("mt", "")
+        rows.append(dict(folder=folder, nuclide=rep.get("nuclide", folder.split("_MT")[0]), mt=mt,
+                         reaction=_label(int(mt)) if mt != "" else "", group=group,
+                         e_low_eV=f"{rep.get('e_low', 0):.6e}", e_high_eV=f"{rep.get('e_high', 0):.6e}",
+                         percent=f"{100 * rep.get('fraction', 0):+g}", verified=ok,
+                         thermal=" ".join(t.get("name", "") for t in thermal),
+                         warnings=len(rep.get("warnings", []))))
+    with open(pert_dir / "manifest.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=MANIFEST_FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    return len(rows)
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+def create_perturbed_library():
+    print("\n" + "=" * 60)
+    print(" GenNJOY Exact Perturbation Module (Option 8)")
+    print("=" * 60)
+    print("    Type q at any question to go back to the main menu.")
+    try:
+        import openmc.data
+    except ImportError:
+        print("[-] Error: OpenMC is required to read and write the HDF5 libraries.")
+        print("    Please activate the environment where OpenMC is installed.")
+        return
+    try:
+        _run(openmc.data)
+    except _Cancel:
+        print("\n[*] Cancelled, back to the main menu.")
+
+
+def _run(odata):
+    hdf5_dir = _choose_library()
+    xml = (hdf5_dir / "cross_sections.xml").resolve()
+    lib = odata.DataLibrary.from_xml(str(xml))
+    nuclide = _choose_nuclide(_neutron_nuclides(lib))
+    entry = next(e for e in lib.libraries if e["type"] == "neutron" and nuclide in e["materials"])
+    orig_file = Path(entry["path"])
+    if not orig_file.is_absolute():
+        orig_file = (xml.parent / orig_file).resolve()
+
+    print(f"\n[*] Reading {orig_file.name} ...")
+    original = odata.IncidentNeutron.from_hdf5(str(orig_file))
+    mts = _choose_mts(original)
+    ranges = _choose_energy_range(nuclide, mts)
+    whole = ranges[0][0] == "all"
+    if whole:
+        mts = [m for m in mts if m != fp.CHI_MT]
+        if not mts:
+            print("[-] Nothing to perturb.")
+            return
+        lo = min(float(np.asarray(original.energy[T])[0]) for T in original.energy)
+        hi = max(float(np.asarray(original.energy[T])[-1]) for T in original.energy)
+        ranges = [("all", lo, hi)]
+    percents = _choose_percent(whole)
+
+    couple = True
+    if 2 in mts:
+        couple = _yes("[?] Also scale the S(alpha,beta) cross sections of this nuclide below their "
+                      "upper energy when MT=2 is perturbed?", default=True)
+
+    # ------------------------------------------------------------ plan
+    tasks = [(mt, g, lo, hi, pct) for mt in mts for (g, lo, hi) in ranges for pct in percents]
+    PERT_DIR.mkdir(parents=True, exist_ok=True)
+    size_nuc = orig_file.stat().st_size
+    thermal = P.thermal_tables_for(lib, nuclide) if (couple and 2 in mts) else []
+    size = 0
+    for mt, g, lo, hi, pct in tasks:
+        size += size_nuc
+        if mt == 2:
+            for tentry, emax in thermal:
+                tp = Path(tentry["path"])
+                tp = tp if tp.is_absolute() else xml.parent / tp
+                if lo < emax and tp.exists():
+                    size += tp.stat().st_size
+    free = shutil.disk_usage(PERT_DIR).free
+    existing = [t for t in tasks if (PERT_DIR / folder_name(nuclide, t[0], t[1], t[4])).exists()]
+
+    print("\n" + "-" * 60)
+    print(f"[*] {len(tasks)} libraries: {len(mts)} reaction(s) x {len(ranges)} "
+          f"{'range' if whole else 'group(s)'} x {len(percents)} sign(s)")
+    print(f"    Disk space: at most {_fmt_size(size)} (free: {_fmt_size(free)}); "
+          "groups without data are not written.")
+    print(f"    Folder: {PERT_DIR}")
+    if size > free:
+        print("    [!] Not enough free disk space for all the libraries.")
+    skip_existing = False
+    if existing:
+        print(f"    [!] {len(existing)} of these folders already exist:")
+        print("        1 = replace them   2 = keep them (skip)   3 = cancel")
+        while True:
+            c = _ask("    [?] Enter option [Default: 1]: ", "1")
+            if c in ("1", "2", "3"):
+                break
+        if c == "3":
+            raise _Cancel
+        skip_existing = c == "2"
+    if not _yes("[?] Start?", default=size <= free):
+        raise _Cancel
+
+    # ------------------------------------------------------------ run
+    n_ok = n_fail = n_empty = n_skip = 0
+    for k, (mt, g, lo, hi, pct) in enumerate(tasks, 1):
+        name = folder_name(nuclide, mt, g, pct)
+        out = PERT_DIR / name
+        tag = f"[{k}/{len(tasks)}] MT={mt} {'whole range' if g == 'all' else f'G{g}'} {pct:+g}%"
+        if out.exists():
+            if skip_existing:
+                n_skip += 1
+                print(f"  [=] {tag}: kept existing {name}/")
+                continue
+            shutil.rmtree(out, ignore_errors=True)
+        try:
+            rep = P.write_perturbed_library(xml, out, nuclide, mt, lo, hi, pct / 100.0,
+                                            couple_thermal=couple, verify=True, original=original,
+                                            relative_paths=True, meta={"group": g, "folder": name})
+        except Exception as e:
+            print(f"  [-] {tag}: failed ({e})")
+            shutil.rmtree(out, ignore_errors=True)
+            n_fail += 1
+            continue
+        if not rep.get("changed", True):
+            print(f"  [!] {tag} ({lo:.3e}-{hi:.3e} eV): no data in this range, nothing written")
+            shutil.rmtree(out, ignore_errors=True)
+            n_empty += 1
+            continue
+        ok = rep["verification"]["ok"] and all(t["verification"]["ok"] for t in rep["thermal"])
+        n_ok += ok
+        n_fail += not ok
+        extra = f", S(a,b): {', '.join(t['name'] for t in rep['thermal'])}" if rep["thermal"] else ""
+        print(f"  [{'+' if ok else '-'}] {tag} ({lo:.3e}-{hi:.3e} eV): "
+              f"{'verified' if ok else 'VERIFICATION FAILED'}{extra} -> {name}/")
+        for w in rep.get("warnings", []):
+            print(f"      [!] {w}")
+
+    n_listed = update_manifest(PERT_DIR)
+    print("\n" + "=" * 60)
+    print(f"[+] {n_ok} libraries written and verified, {n_empty} empty, {n_skip} kept, {n_fail} failures")
+    print(f"    Folder: {PERT_DIR}")
+    print(f"    manifest.csv lists the {n_listed} libraries of the folder (nuclide, MT, group, energies, %).")
+    print("    Each sub-folder holds the perturbed HDF5 file(s), a cross_sections.xml (paths relative")
+    print("    to the folder: move gennjoy/data as a whole) and perturbation_report.json.")
+    print("    OpenMC:  materials.cross_sections = '<sub-folder>/cross_sections.xml'")
+    print("=" * 60)
 
 
 if __name__ == "__main__":

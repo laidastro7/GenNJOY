@@ -357,12 +357,19 @@ def thermal_tables_for(lib, nuclide):
 # library writer
 # ---------------------------------------------------------------------------
 def write_perturbed_library(cross_sections_xml, out_dir, nuclide, mt, e_low, e_high, fraction,
-                            couple_thermal=True, verify=True):
+                            couple_thermal=True, verify=True, original=None, relative_paths=False,
+                            meta=None):
     """Write the perturbed nuclide (and thermal tables) and a cross_sections.xml in out_dir.
 
-    All unperturbed entries point to the original files (absolute paths).
+    All unperturbed entries point to the original files: absolute paths, or paths
+    relative to out_dir with relative_paths=True (the folder can then be moved together
+    with the original library). `original`: the nuclide already loaded from the original
+    file (openmc.data.IncidentNeutron); it is copied, not modified, and avoids reading the
+    file again for the perturbation and for the verification. `meta`: extra entries of the
+    report (e.g. the group number).
     Returns a report dict (also written to out_dir/perturbation_report.json).
     """
+    import copy
     import openmc.data
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -377,8 +384,13 @@ def write_perturbed_library(cross_sections_xml, out_dir, nuclide, mt, e_low, e_h
     if entry is None:
         raise KeyError(f"{nuclide} not found in {xml}")
     orig_path = entry["path"]
-    nuc = openmc.data.IncidentNeutron.from_hdf5(orig_path)
+    if original is not None:
+        nuc = copy.deepcopy(original)
+    else:
+        nuc = openmc.data.IncidentNeutron.from_hdf5(orig_path)
     report = perturb_nuclide(nuc, mt, e_low, e_high, fraction)
+    if meta:
+        report.update(meta)
     new_path = out_dir / f"{nuclide}.h5"
     if new_path.exists():
         new_path.unlink()
@@ -402,16 +414,37 @@ def write_perturbed_library(cross_sections_xml, out_dir, nuclide, mt, e_low, e_h
             report["thermal"].append(trep)
             report["files"][tsl.name] = str(tpath)
 
-    lib.export_to_xml(str(out_dir / "cross_sections.xml"))
+    if relative_paths:
+        _write_relative_xml(lib, out_dir)
+    else:
+        lib.export_to_xml(str(out_dir / "cross_sections.xml"))
 
     if verify:
-        report["verification"] = verify_perturbation(orig_path, str(new_path), report)
+        report["verification"] = verify_perturbation(orig_path, str(new_path), report, original=original)
         for trep in report["thermal"]:
             trep["verification"] = verify_thermal(trep["original"], report["files"][trep["name"]],
                                                   trep["e_low"], trep["e_high"], fraction)
     with open(out_dir / "perturbation_report.json", "w") as f:
         json.dump(report, f, indent=1, default=float)
     return report
+
+
+def _write_relative_xml(lib, out_dir):
+    """cross_sections.xml with paths relative to its own folder (no <directory> element,
+    so OpenMC resolves them from the folder of the file)."""
+    import xml.etree.ElementTree as ET
+    base = Path(out_dir).resolve()
+    root = ET.Element("cross_sections")
+    for e in lib.libraries:
+        try:
+            path = os.path.relpath(e["path"], base)
+        except ValueError:          # other drive (Windows): keep the absolute path
+            path = e["path"]
+        ET.SubElement(root, "library", materials=" ".join(e["materials"]),
+                      path=path.replace(os.sep, "/"), type=e["type"])
+    tree = ET.ElementTree(root)
+    ET.indent(tree)
+    tree.write(str(base / "cross_sections.xml"), xml_declaration=True, encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -430,7 +463,7 @@ def _openmc_total(nuc, T, grid):
     return tot
 
 
-def verify_perturbation(orig_path, pert_path, report, rtol=1e-9):
+def verify_perturbation(orig_path, pert_path, report, rtol=1e-9, original=None):
     """Check a perturbed incident-neutron file against the original one.
 
     For every temperature and every reaction, the ratio perturbed/original is
@@ -442,7 +475,7 @@ def verify_perturbation(orig_path, pert_path, report, rtol=1e-9):
     (sum of the non-redundant reactions) is also returned.
     """
     import openmc.data
-    o = openmc.data.IncidentNeutron.from_hdf5(orig_path)
+    o = original if original is not None else openmc.data.IncidentNeutron.from_hdf5(orig_path)
     p = openmc.data.IncidentNeutron.from_hdf5(pert_path)
     mt, f = report["mt"], report["fraction"]
     e_low, e_high = report["e_low"], report["e_high"]
