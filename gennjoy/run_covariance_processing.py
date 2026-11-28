@@ -171,6 +171,30 @@ def get_nu_chi_info(endf_file_path):
             chi_mf = 5
     return nu_mts, chi_mf
 
+def _endf_float(text):
+    t = text.strip()
+    if not t: return 0.0
+    for i in range(1, len(t)):
+        if t[i] in "+-" and t[i - 1] not in "eE":
+            t = t[:i] + "e" + t[i:]
+            break
+    return float(t)
+
+def get_mf35_ranges(endf_file_path):
+    """Incident-energy ranges (E1, E2) in eV of the MF35/MT18 sub-blocks ([] if none)."""
+    try:
+        with open(endf_file_path, 'r', encoding="utf-8", errors='ignore') as f:
+            lines = [l for l in f if len(l) >= 75 and l[70:72].strip() == '35' and l[72:75].strip() == '18']
+        if not lines: return []
+        nk, i, out = int(lines[0][44:55]), 1, []
+        for _ in range(nk):
+            l = lines[i]
+            out.append((_endf_float(l[0:11]), _endf_float(l[11:22])))
+            i += 1 + (int(l[44:55]) + 5) // 6
+        return out
+    except Exception:
+        return []
+
 def parse_covariance_batch(filepath):
     jobs = []
     filepath = Path(filepath)
@@ -208,7 +232,7 @@ def format_flux_for_njoy(flux_text):
     return f" 0.0 0.0 0 0 1 {np}\n {np} 2\n" + "\n".join(pairs) + "\n /\n"
 
 def build_covariance_input(mat_number, temp, ign_val, iwt_val, groups_text, flux_text, cov_mts, generate_plots=False, has_urr=False,
-                           nu_mts=None, chi_mf=None, efmean=2.0e6):
+                           nu_mts=None, chi_mf=None, efmean=0.0253):
     content = (
         "-- RECONR : Pointwise cross section reconstruction\n"
         "reconr\n"
@@ -359,7 +383,7 @@ def build_covariance_input(mat_number, temp, ign_val, iwt_val, groups_text, flux
 # ==========================================
 class CovarianceProcessor:
     def __init__(self, input_file, njoy_cmd, cpu_limit, ign_val, iwt_val, groups_text, flux_text, generate_plots, job_mts_dict,
-                 do_nu_chi=True, efmean=2.0e6):
+                 do_nu_chi=True, efmean=0.0253):
         self.input_file = input_file
         self.njoy_cmd = njoy_cmd
         self.cpu_limit = cpu_limit
@@ -629,15 +653,37 @@ def run_interactive_covariance():
     print("-" * 50)
     nc_input = input("Also process nu-bar (MF31) and prompt fission spectrum (MF35) covariances when available? (y/n) [Default: y]: ").strip().lower()
     do_nu_chi = nc_input != 'n'
-    efmean = 2.0e6
+    efmean = 0.0253
     if do_nu_chi:
-        print("    MF35 matrices are given for ranges of incident-neutron energy; ERRORR uses the")
-        print("    sub-block containing 'efmean' (e.g. 0.0253 for a thermal system, 2.0e6 for a fast one).")
-        ef_input = input("    Incident energy efmean in eV [Default: 2.0e6]: ").strip()
+        presets = {"1": (0.0253, "thermal system (LWR, research reactor)"),
+                   "2": (1.0e5, "intermediate-spectrum system"),
+                   "3": (2.0e6, "fast system (fast reactor, bare metal assembly)")}
+        print("    MF35 (fission spectrum) matrices are given for ranges of incident-neutron energy;")
+        print("    ERRORR uses the sub-block that contains 'efmean'. Choose the energy of the")
+        print("    neutrons that cause most fissions in the system you study:")
+        for k, (e, txt) in presets.items():
+            print(f"      {k} = {txt:<48} efmean = {e:.4g} eV")
+        print("      or type an energy in eV (e.g. 5e4; for 1, 2 or 3 eV type 1.0, 2.0 or 3.0)")
+        ranges = {job["name"]: get_mf35_ranges(Config.ENDF_DIR / job["element_n"]) for job in jobs}
+        ranges = {k: v for k, v in ranges.items() if v}
+        if ranges:
+            print("    MF35 sub-blocks of the isotopes (incident energy, eV):")
+            for name, rr in ranges.items():
+                print(textwrap.fill(" | ".join(f"{a:.3g}-{b:.3g}" for a, b in rr), width=95,
+                                    initial_indent=f"      {name:<8} ", subsequent_indent=" " * 15))
+        else:
+            print("    (no MF35 data in the isotopes of the batch)")
+        ef_input = input("    [?] Choice 1/2/3 or energy in eV [Default: 1 = 0.0253 eV, thermal]: ").strip()
         try:
-            efmean = float(ef_input) if ef_input else 2.0e6
+            efmean = presets[ef_input][0] if ef_input in presets else (float(ef_input) if ef_input else 0.0253)
+            if efmean <= 0: raise ValueError
         except ValueError:
-            Logger.warn("Invalid efmean. Using 2.0e6 eV.")
+            Logger.warn("Invalid efmean. Using 0.0253 eV (thermal).")
+            efmean = 0.0253
+        Logger.info(f"efmean = {efmean:.4g} eV")
+        for name, rr in ranges.items():
+            sel = [f"{a:.3g}-{b:.3g} eV" for a, b in rr if a <= efmean <= b]
+            print(f"      {name:<8} sub-block used: {sel[0] if sel else 'none (efmean outside the MF35 ranges)'}")
 
     processor = CovarianceProcessor(
         input_file_path, njoy_cmd, cpu_limit, 

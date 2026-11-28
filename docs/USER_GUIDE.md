@@ -200,8 +200,11 @@ Questions
     same groups.i, so sensitivities and covariances share one group structure.
   * Weighting function: 1 = flux.i, 2 = constant, 3 = 1/E, 4 = 1/E + fission spectrum
   * NJOY command, ENDF folder, reactions to plot, CPUs, plots y/n
-  * nu-bar and fission-spectrum covariances y/n, and efmean: the incident energy
-    whose MF35 sub-block is used (0.0253 eV for a thermal system, 2e6 eV for a fast one)
+  * nu-bar and fission-spectrum covariances y/n, and efmean: MF35 matrices are given
+    for ranges of incident energy, and ERRORR uses the one that contains efmean.
+    Choices: 1 = thermal system (0.0253 eV, default), 2 = intermediate spectrum
+    (1e5 eV), 3 = fast system (2e6 eV), or any energy in eV. The MF35 ranges of each
+    isotope and the range that will be used are printed.
 
 Result (gennjoy/data/covariance_matrices/)
   <nuclide>.coverx (MF33), <nuclide>_mf31.errorr, <nuclide>_mf35.errorr, NJOY
