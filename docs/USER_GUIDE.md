@@ -183,11 +183,21 @@ Inputs
   * gennjoy/inputs/covariance_process_batch.i: same line format as option 4, one
     temperature per nuclide.
   * gennjoy/inputs/groups.i: group boundaries in eV, ascending, separated by spaces
-    or new lines (N groups = N+1 values).
+    or new lines (N groups = N+1 values). It can be written by option 7 itself (below).
   * gennjoy/inputs/flux.i (optional): weighting spectrum, two columns E (eV) and flux.
 
 Questions
-  * Batch file; use groups.i? (n = an NJOY built-in structure)
+  * Batch file
+  * Energy groups:
+      1 = the existing inputs/groups.i (its number of groups and range are shown)
+      2 = a well-known structure, written to inputs/groups.i: CASMO-2 to CASMO-70,
+          SCALE-44, MPACT-51/60/69, XMAS-172, VITAMIN-J-175, SCALE-252, TRIPOLI-315,
+          SHEM-361 (Enter = SCALE-44)
+      3 = custom: number of groups, lowest and highest energy; the groups are equally
+          spaced in lethargy and written to inputs/groups.i
+      4 = an NJOY built-in structure (ign=19)
+    With 2 and 3 the previous file is kept as inputs/groups.i.bak. Option 8 uses the
+    same groups.i, so sensitivities and covariances share one group structure.
   * Weighting function: 1 = flux.i, 2 = constant, 3 = 1/E, 4 = 1/E + fission spectrum
   * NJOY command, ENDF folder, reactions to plot, CPUs, plots y/n
   * nu-bar and fission-spectrum covariances y/n, and efmean: the incident energy

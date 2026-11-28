@@ -79,7 +79,7 @@ gennjoy
 * Option [2] & [3]: Generate NJOY input decks based on the downloaded files.
 * Option [4] & [5]: Execute NJOY processing (Generates ACE files and updates xsdir).
 * Option [6]: Convert the generated ACE libraries into an HDF5 library for OpenMC.
-* Option [7]: Generate Covariance Matrices (MF33, MF31, MF35) and cross-section correlation plots.
+* Option [7]: Generate Covariance Matrices (MF33, MF31, MF35) and cross-section correlation plots. The energy groups are taken from `inputs/groups.i`, or chosen at the prompt and written to it: a well-known structure (CASMO-2 to CASMO-70, SCALE-44, MPACT-51/60/69, XMAS-172, VITAMIN-J-175, SCALE-252, TRIPOLI-315, SHEM-361) or a custom number of groups equally spaced in lethargy.
 * Option [8]: Create Perturbed HDF5 Libraries by specifying the isotope, the reaction MTs and the perturbation percentage; one perturbed library is written per energy group of `inputs/groups.i` (sub-folder with the perturbed HDF5 file(s), a `cross_sections.xml` and the verification report).
 * Option [9]: Help, a step-by-step guide of every option (questions, input files, outputs, next step). The same guide is printed by `gennjoy --help` (or `gennjoy --help 4` for one option) and is available as [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
 * Option [0]: Exit.
@@ -117,6 +117,7 @@ GenNJOY/
 │   ├── user_guide.py                # Option 9: step-by-step help (also gennjoy --help)
 │   ├── perturbation.py              # Exact group-wise perturbation of HDF5 data and its verification
 │   ├── fission_perturbation.py      # Group-wise perturbation of nu (MT 452/455/456) and chi (MT 1018)
+│   ├── group_structures.py          # Well-known group structures and writer of inputs/groups.i (option 7)
 │   ├── errorr_reader.py             # Reader/CSV export of ERRORR covariance output (MF31/33/35)
 │   ├── run_covariance_processing.py # Multi-core covariance matrix processing & plotting
 │   ├── run_neutron_processing.py    # Orchestrates incident neutron data processing

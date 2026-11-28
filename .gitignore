@@ -6,3 +6,7 @@ __pycache__/
 
 # Processed and downloaded nuclear data (produced by GenNJOY, not versioned)
 gennjoy/data/
+
+# Files written by runs (logs, backup of inputs/groups.i made by option 7)
+gennjoy/*.log
+gennjoy/inputs/*.bak

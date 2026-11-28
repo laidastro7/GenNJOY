@@ -3,6 +3,7 @@ import shutil
 import time
 import os
 import re
+import textwrap
 import subprocess
 from pathlib import Path
 from multiprocessing import Process, cpu_count, Lock
@@ -23,6 +24,11 @@ init(autoreset=True)
 # ==========================================
 # 1. Path Settings (Config & Logger)
 # ==========================================
+try:
+    from gennjoy.group_structures import choose_interactively as choose_group_structure
+except ImportError:  # running as a script from the package folder
+    from group_structures import choose_interactively as choose_group_structure
+
 class Config:
     BASE_DIR = Path(__file__).resolve().parent
     INPUTS_DIR = BASE_DIR / "inputs"
@@ -108,19 +114,36 @@ def has_urr_data(endf_file_path):
     return False
 
 def get_covariance_mts(endf_file_path):
-    mts = set()
+    """
+    MT numbers of the MF33 sections that ERRORR writes to its output tape.
+
+    Skipped: the SEND records (MT=0), the sections of reactions whose covariances are
+    given only through a lumped reaction (MTL != 0 in the HEAD record, e.g. the inelastic
+    levels MT=52-91 lumped into MT=851-871) and sections without sub-sections (NL = 0).
+    COVR stops NJOY with "mt ... not on tape" if one of these is requested.
+    """
+    mts, prev = set(), None
     try:
         with open(endf_file_path, 'r', encoding="utf-8", errors='ignore') as f:
             for line in f:
-                if len(line) >= 75:
-                    mf_str = line[70:72].strip()
-                    mt_str = line[72:75].strip()
-                    if mf_str == '33' and mt_str.isdigit():
-                        mt = int(mt_str)
-                        if mt != 451:
-                            mts.add(mt)
+                if len(line) < 75 or line[70:72].strip() != '33':
+                    prev = None
+                    continue
+                mt_str = line[72:75].strip()
+                if not mt_str.isdigit() or int(mt_str) in (0, 451):
+                    prev = None
+                    continue
+                mt = int(mt_str)
+                if mt != prev:                      # HEAD record: ZA, AWR, 0, MTL, 0, NL
+                    prev = mt
+                    try:
+                        mtl, nl = int(line[33:44]), int(line[55:66])
+                    except ValueError:
+                        mtl, nl = 0, 1
+                    if mtl == 0 and nl > 0:
+                        mts.add(mt)
     except Exception: pass
-    return sorted(list(mts))
+    return sorted(mts)
 
 def get_mf_mts(endf_file_path, mf_wanted):
     """MT numbers present in a given MF of an ENDF file."""
@@ -173,7 +196,8 @@ def format_groups_for_njoy(groups_text):
     tokens = groups_text.split()
     if not tokens: return ""
     ngn = len(tokens) - 1
-    return f" {ngn} /\n " + " ".join(tokens) + " /\n"
+    rows = [" ".join(tokens[i:i + 6]) for i in range(0, len(tokens), 6)]
+    return f" {ngn} /\n " + "\n ".join(rows) + " /\n"
 
 def format_flux_for_njoy(flux_text):
     if '/' in flux_text: return flux_text.strip() + "\n"
@@ -288,6 +312,11 @@ def build_covariance_input(mat_number, temp, ign_val, iwt_val, groups_text, flux
     if iwt_val == 1 and flux_text: content += format_flux_for_njoy(flux_text)
     elif iwt_val == 4: content += " 0.1 0.025 820.3e3 1.4e6 /\n"
 
+    if nu_mts:
+        content += _errorr_block(61, "0 31 1 1 -1", "MF31 nu-bar covariance (MT " + ", ".join(map(str, nu_mts)) + ")")
+    if chi_mf:
+        content += _errorr_block(62, f"0 35 1 1 -1 {efmean:.4e}", f"MF35 prompt fission spectrum covariance (efmean = {efmean:.4e} eV)")
+    # Plots after all ERRORR runs: a COVR problem can no longer stop the MF31/MF35 matrices
     if not cov_mts: cov_mts = [2, 102]
    # --- Dynamic COVR setup ---
     if not cov_mts: cov_mts = [2, 102]
@@ -313,10 +342,6 @@ def build_covariance_input(mat_number, temp, ign_val, iwt_val, groups_text, flux
             " 43 53 /\n"
         )
 
-    if nu_mts:
-        content += _errorr_block(61, "0 31 1 1 -1", "MF31 nu-bar covariance (MT " + ", ".join(map(str, nu_mts)) + ")")
-    if chi_mf:
-        content += _errorr_block(62, f"0 35 1 1 -1 {efmean:.4e}", f"MF35 prompt fission spectrum covariance (efmean = {efmean:.4e} eV)")
     if generate_plots and nu_mts:
         content += ("\n-- COVR/VIEWR : MF31 plots\n"
                     f"covr\n 61 0 71 /\n 1 /\n /\n /\n {mat_number} /\n"
@@ -501,17 +526,10 @@ def run_interactive_covariance():
         sys.exit(1)
         
     print("-" * 50)
-    use_groups = input("Read custom energy groups from inputs/groups.i? (y/n) [Default: y]: ").strip().lower()
-    if use_groups != 'n':
-        ign_val = 1
-        if not Config.GROUPS_FILE.exists():
-            Logger.error(f"Groups file not found: {Config.GROUPS_FILE}")
-            sys.exit(1)
-        groups_text = Config.GROUPS_FILE.read_text(encoding="utf-8")
-        Logger.info("Custom energy groups (ign=1) loaded.")
+    ign_val, groups_text = choose_group_structure(Config.GROUPS_FILE)
+    if ign_val == 1:
+        Logger.info(f"Energy groups (ign=1) loaded from {Config.GROUPS_FILE.name}.")
     else:
-        ign_val = 19
-        groups_text = ""
         Logger.info("Default NJOY energy groups (ign=19) selected.")
 
     print("-" * 50)
@@ -556,26 +574,46 @@ def run_interactive_covariance():
     # --- Extract reactions ---
     jobs = parse_covariance_batch(input_file_path)
     print("-" * 50)
+    STANDARD_MTS = [1, 2, 4, 16, 18, 102]
+    labels = {1: "total", 2: "elastic", 4: "inelastic", 16: "(n,2n)", 17: "(n,3n)", 18: "fission",
+              102: "(n,gamma)", 103: "(n,p)", 107: "(n,alpha)"}
+    avail = {}
+    print("[*] MF33 reactions available for COVR plots (those ERRORR writes), per isotope:")
+    for job in jobs:
+        endf_file = Config.ENDF_DIR / job["element_n"]
+        if not endf_file.exists():
+            avail[job["name"]] = []
+            print(f"    {job['name']:<8} ENDF file not found: {endf_file}")
+            continue
+        avail[job["name"]] = get_covariance_mts(endf_file)
+        mts = avail[job["name"]]
+        items = [f"{m} {labels[m]}" if m in labels else str(m) for m in mts]
+        head = f"    {job['name']:<8} ({len(mts)}): "
+        print(textwrap.fill(", ".join(items) if items else "none", width=95,
+                            initial_indent=head, subsequent_indent=" " * len(head)))
+        std = [m for m in STANDARD_MTS if m in mts]
+        print(" " * len(head) + f"standard set -> {', '.join(map(str, std)) if std else 'none (all are plotted)'}")
     print("[*] Select Reactions (MT) for COVR plots:")
-    print("    1 = Auto-plot ALL available MTs in the ENDF file (MF=33)")
-    print("    2 = Standard important MTs only (1, 2, 4, 16, 18, 102) if available")
+    print("    1 = All available MTs of each isotope (lists above)")
+    print(f"    2 = Standard important MTs ({', '.join(map(str, STANDARD_MTS))}) among those available")
     print("    3 = Manual selection for each isotope")
     mt_option = input("[?] Enter option [Default: 1]: ").strip()
     
     job_mts_dict = {}
     for job in jobs:
         iso_name = job["name"]
-        endf_file = Config.ENDF_DIR / job["element_n"]
-        avail_mts = get_covariance_mts(endf_file)
+        avail_mts = avail[iso_name]
         
         if mt_option == '2':
-            job_mts_dict[iso_name] = [m for m in [1, 2, 4, 16, 18, 102] if m in avail_mts] or [2, 102]
+            job_mts_dict[iso_name] = [m for m in STANDARD_MTS if m in avail_mts] or avail_mts or [2, 102]
         elif mt_option == '3':
             print(f"\n[*] {iso_name} | Available MTs: {avail_mts}")
-            # Change the prompt to request comma-separated input
             user_mts = input("    Enter MTs separated by comma (Enter for all): ").strip()
-            # Use replace(',', ' ') so commas are accepted flexibly
-            job_mts_dict[iso_name] = [int(x) for x in user_mts.replace(',', ' ').split() if x.isdigit()] if user_mts else avail_mts
+            chosen = [int(x) for x in user_mts.replace(',', ' ').split() if x.isdigit()]
+            skipped = [m for m in chosen if m not in avail_mts]
+            if skipped:
+                print(f"    [!] Not on the ERRORR tape, skipped: {skipped}")
+            job_mts_dict[iso_name] = [m for m in chosen if m in avail_mts] or avail_mts or [2, 102]
         else:
             job_mts_dict[iso_name] = avail_mts if avail_mts else [2, 102]
 
