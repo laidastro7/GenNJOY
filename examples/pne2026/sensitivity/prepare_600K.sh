@@ -3,7 +3,7 @@
 # Nuclear data of the S/U study, prepared with GenNJOY (run once, ~10-15 min):
 #   1. incident-neutron and S(alpha,beta) data at 600 K (options 4, 5, 6)
 #      -> library_600K/
-#   2. covariance matrices, SCALE-44 groups (option 8)
+#   2. covariance matrices, SCALE-44 groups (option 7)
 #      -> covariance_600K/
 #
 #     cd examples/pne2026/sensitivity

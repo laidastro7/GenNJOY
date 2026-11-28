@@ -79,11 +79,13 @@ gennjoy
 * Option [2] & [3]: Generate NJOY input decks based on the downloaded files.
 * Option [4] & [5]: Execute NJOY processing (Generates ACE files and updates xsdir).
 * Option [6]: Convert the generated ACE libraries into an HDF5 library for OpenMC.
-* Option [7]: Create Perturbed HDF5 Libraries by specifying the isotope, the reaction MTs and the perturbation percentage; one perturbed library is written per energy group of `inputs/groups.i` (sub-folder with the perturbed HDF5 file(s), a `cross_sections.xml` and the verification report).
-* Option [8]: Generate Covariance Matrices and cross-section correlation plots.
+* Option [7]: Generate Covariance Matrices (MF33, MF31, MF35) and cross-section correlation plots.
+* Option [8]: Create Perturbed HDF5 Libraries by specifying the isotope, the reaction MTs and the perturbation percentage; one perturbed library is written per energy group of `inputs/groups.i` (sub-folder with the perturbed HDF5 file(s), a `cross_sections.xml` and the verification report).
+* Option [9]: Help, a step-by-step guide of every option (questions, input files, outputs, next step). The same guide is printed by `gennjoy --help` (or `gennjoy --help 4` for one option) and is available as [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
+* Option [0]: Exit.
 
 ### Perturbations from Python (no prompts)
-The perturbation used by option 7 is also available as a function, e.g. for scripted
+The perturbation used by option 8 is also available as a function, e.g. for scripted
 sensitivity studies:
 
 ```python
@@ -97,7 +99,7 @@ print(report["verification"]["ok"])   # every reaction checked against the origi
 ```
 
 A complete sensitivity/uncertainty study built on it (Mosteller pin cell, central differences,
-sandwich rule with the covariance matrices of option 8) is in
+sandwich rule with the covariance matrices of option 7) is in
 [`examples/pne2026/sensitivity`](examples/pne2026/sensitivity).
 
 ## 📂 Project Structure
@@ -111,7 +113,8 @@ GenNJOY/
 │   ├── generate_neutron_input.py    # Generates NJOY input decks for incident neutron data
 │   ├── generate_tsl_input.py        # Generates NJOY input decks for thermal scattering data
 │   ├── njoy_execution_engine.py     # Core engine wrapper for executing NJOY commands
-│   ├── perturb_hdf5.py              # Option 7: interactive creation of perturbed HDF5 libraries
+│   ├── perturb_hdf5.py              # Option 8: interactive creation of perturbed HDF5 libraries
+│   ├── user_guide.py                # Option 9: step-by-step help (also gennjoy --help)
 │   ├── perturbation.py              # Exact group-wise perturbation of HDF5 data and its verification
 │   ├── fission_perturbation.py      # Group-wise perturbation of nu (MT 452/455/456) and chi (MT 1018)
 │   ├── errorr_reader.py             # Reader/CSV export of ERRORR covariance output (MF31/33/35)
@@ -127,11 +130,12 @@ GenNJOY/
 │   │   ├── thermal_scattering_ace/
 │   │   ├── thermal_scattering_endf/
 │   │   ├── hdf5_library/
-│   │   ├── hdf5_perturbed_library/  # Output of option 7 (one sub-folder per MT and group)
+│   │   ├── hdf5_perturbed_library/  # Output of option 8 (one sub-folder per MT and group)
 │   │   ├── covariance_matrices/     # Generated .coverx files
 │   │   ├── covariance_plots/        # Generated PDF/PS correlation plots
 │   │   └── njoy_input_decks/
 │   └── inputs/                      # Control files (groups.i, flux.i, inventories)
+├── docs/USER_GUIDE.md               # Step-by-step user guide (same text as option 9)
 ├── pyproject.toml                   # Modern Build Configuration
 ├── setup.py                         # Setup Script for package definition
 ├── requirements.txt                 # List of Python Dependencies

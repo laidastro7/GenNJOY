@@ -1,5 +1,5 @@
 """
-Group-wise perturbation of OpenMC HDF5 nuclear data (core of GenNJOY option 7).
+Group-wise perturbation of OpenMC HDF5 nuclear data (core of GenNJOY option 8).
 
 A perturbation multiplies one "reaction" of one nuclide by (1 + f) on the energy
 group [E_low, E_high] and leaves every other datum unchanged. It is applied to

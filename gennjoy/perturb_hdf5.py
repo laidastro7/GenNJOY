@@ -10,7 +10,7 @@ except ImportError:  # running as a script from the package folder
 
 def create_perturbed_library():
     print("\n" + "="*60)
-    print(" 🛠️  GenNJOY Exact Perturbation Module (Feature 7)")
+    print(" 🛠️  GenNJOY Exact Perturbation Module (Option 8)")
     print("="*60)
     
     try:

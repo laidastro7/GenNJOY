@@ -1,5 +1,5 @@
 """
-Multigroup covariance matrices of the S/U study (GenNJOY option 8, run without prompts).
+Multigroup covariance matrices of the S/U study (GenNJOY option 7, run without prompts).
 
     python process_covariances.py [--endf DIR] [--cpus N]
 
