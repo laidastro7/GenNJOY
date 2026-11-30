@@ -218,8 +218,17 @@ def perturb_nuclide(nuc, mt, e_low, e_high, fraction):
 
     if mt in fp.NU_MTS or mt == fp.CHI_MT:
         changed = fp.perturb_fission_quantity(nuc, mt, e_low, e_high, fraction)
+        inserted = {}
+        if mt in fp.NU_MTS and changed:
+            # OpenMC computes nu-fission = nu(E) sigma_f(E) at the points of the cross-section
+            # energy grid only and interpolates between them: without the group boundaries in
+            # that grid, the step of nu would be smeared over the grid intervals around the
+            # boundaries, and lost where a grid point falls exactly on a boundary.
+            for T in list(nuc.energy):
+                g0 = np.asarray(nuc.energy[T], dtype=float)
+                inserted[T] = refine_energy_grid(nuc, T, group_points(g0[0], g0[-1], e_low, e_high))
         report.update(targets=[int(mt)], redundant_updated=[], changed=bool(changed),
-                      inserted_points={})
+                      inserted_points=inserted)
         return report
 
     comps = components(nuc, mt)
@@ -487,6 +496,8 @@ def verify_perturbation(orig_path, pert_path, report, rtol=1e-9, original=None):
 
     if mt in fp.NU_MTS or mt == fp.CHI_MT:
         res["checks"] += fp.verify_fission_quantity(o, p, mt, e_low, e_high, f)
+        if mt in fp.NU_MTS:
+            res["checks"] += verify_nu_on_xs_grid(o, p, e_low, e_high)
         res["ok"] = not any(c.startswith("FAIL") for c in res["checks"])
         return res
 
@@ -546,6 +557,37 @@ def verify_perturbation(orig_path, pert_path, report, rtol=1e-9, original=None):
             res["ok"] = False
         res["checks"].append(c)
     return res
+
+
+def verify_nu_on_xs_grid(o, p, e_low, e_high):
+    """nu perturbations: the group boundaries must be points of the cross-section grid
+    (OpenMC evaluates nu-fission there), and the cross sections must be unchanged."""
+    checks = []
+    for T in o.energy:
+        g0 = np.asarray(o.energy[T], dtype=float)
+        gp = np.asarray(p.energy[T], dtype=float)
+        need = group_points(g0[0], g0[-1], e_low, e_high)
+        idx = np.clip(np.searchsorted(gp, need), 0, len(gp) - 1)
+        near = np.minimum(np.abs(gp[idx] - need), np.abs(gp[np.maximum(idx - 1, 0)] - need))
+        missing = need[near > 1e-14 * need]
+        if missing.size:
+            checks.append(f"FAIL {T}: group boundaries missing from the cross-section grid "
+                          f"({', '.join(f'{x:.6e}' for x in missing)}): OpenMC would smear the nu step")
+        else:
+            checks.append(f"ok {T}: group boundaries are points of the cross-section grid "
+                          "(nu-fission of OpenMC follows the nu step)")
+        grid = np.union1d(g0, gp)
+        diff = max((np.max(np.abs(_eval(p.reactions[r].xs[T], grid) - _eval(o.reactions[r].xs[T], grid)))
+                    for r in o.reactions if T in o.reactions[r].xs
+                    and isinstance(o.reactions[r].xs[T], openmc_tab1())), default=0.0)
+        checks.append(("ok " if diff == 0.0 else "FAIL ") +
+                      f"{T}: cross sections unchanged on the refined grid (max abs diff {diff:.1e})")
+    return checks
+
+
+def openmc_tab1():
+    import openmc.data
+    return openmc.data.Tabulated1D
 
 
 def verify_thermal(orig_path, pert_path, e_low, e_high, fraction, rtol=1e-9):

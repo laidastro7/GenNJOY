@@ -7,3 +7,4 @@ tasks.csv
 *.log
 *.out
 SU_Mosteller_package_*.tar.gz
+results_*/

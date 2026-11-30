@@ -139,8 +139,11 @@ def _scale_tabulated1d(f, e_low, e_high, factor):
     # a group that starts/ends at the end of the table also covers the energies
     # beyond it (OpenMC returns the end value there): the end point is scaled too
     gx = np.asarray(g.x, dtype=float)
-    lo = (gx > e_low) | (e_low <= gx[0] * (1 + 1e-12))
-    hi = (gx < e_high) | (e_high >= gx[-1] * (1 - 1e-12))
+    # points within 0.5*_EPS of a boundary are the boundary itself (not scaled), as in
+    # perturbation._inside: a table point at 0.19999999999999998 for E_high = 0.2 eV
+    # must not be scaled, otherwise the step ends at the next table point
+    lo = (gx > e_low * (1 + 0.5 * _EPS)) | (e_low <= gx[0] * (1 + 1e-12))
+    hi = (gx < e_high * (1 - 0.5 * _EPS)) | (e_high >= gx[-1] * (1 - 1e-12))
     mask = lo & hi
     if not np.any(mask):
         return f, False
@@ -184,7 +187,10 @@ def _perturb_tabular_spectrum(t, e_low, e_high, factor):
         idx = np.searchsorted(xn, x)
         pn[idx] = p
         x, p = xn, pn
-    mask = (x > e_low) & (x < e_high) if interp == 2 else (x >= e_low) & (x < e_high)
+    if interp == 2:
+        mask = (x > e_low * (1 + 0.5 * _EPS)) & (x < e_high * (1 - 0.5 * _EPS))
+    else:   # histogram: bins starting in [e_low, e_high)
+        mask = (x >= e_low * (1 - 1e-12)) & (x < e_high * (1 - 1e-12))
     if e_low <= x[0] * (1 + 1e-12):
         mask[0] = True
     if e_high >= x[-1] * (1 - 1e-12) and interp == 2:

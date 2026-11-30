@@ -303,13 +303,19 @@ def test_sample(todo):
     return pick
 
 
-PERTURBATION_VERSION = 2
+PERTURBATION_VERSION = 3
 # Version 2 (2026-11-25): a group that starts at the first energy of a table (all groups
 # starting at 1e-5 eV: whole-range perturbations and group 1) now also scales the first
 # point. Before, the first point was left unchanged and a point 1e-6 above it was scaled;
 # OpenMC extrapolates nuclide cross sections linearly below the first grid point, which
 # gave very large (or negative) values below 1e-5 eV. Results of these calculations
 # obtained with version 1 are discarded and computed again.
+# Version 3 (2026-11-30): nu-bar group perturbations (MT 452/455/456) also insert the group
+# boundaries in the cross-section energy grid. OpenMC evaluates nu-fission = nu sigma_f at
+# the points of that grid only, so the step of nu was smeared over the grid intervals around
+# the boundaries (and lost where a grid point falls on a boundary): the group sensitivities
+# to nu summed to 0.907 instead of the 0.934 of the whole-range perturbation. Results of the
+# nu group calculations obtained with versions 1-2 are discarded and computed again.
 
 
 def invalidate_old_results(preset, tasks):
@@ -320,10 +326,13 @@ def invalidate_old_results(preset, tasks):
         RES.mkdir(parents=True, exist_ok=True)
         vfile.write_text(f"{PERTURBATION_VERSION}\n")
         return
-    import numpy as np
     e0 = float(C.group_bounds()[0])
-    redo = {t["task_id"] for t in tasks if t["kind"] not in ("ref", "zero")
-            and float(t["e_low"]) <= e0 * (1 + 1e-9)}
+    redo = set()
+    if old < 2:     # groups starting at the first energy of the tables
+        redo |= {t["task_id"] for t in tasks if t["kind"] not in ("ref", "zero")
+                 and float(t["e_low"]) <= e0 * (1 + 1e-9)}
+    if old < 3:     # nu-bar group perturbations
+        redo |= {t["task_id"] for t in tasks if t["kind"] == "group" and t["mt"] in ("452", "455", "456")}
     rows = list(csv.DictReader(open(out)))
     keep = [r for r in rows if r["task_id"] not in redo]
     n = sum(1 for r in rows if r["task_id"] in redo and r["status"] == "ok")
@@ -333,8 +342,13 @@ def invalidate_old_results(preset, tasks):
         w.writeheader()
         w.writerows(keep)
     vfile.write_text(f"{PERTURBATION_VERSION}\n")
+    what = []
+    if old < 2:
+        what.append(f"groups starting at {e0:g} eV")
+    if old < 3:
+        what.append("nu-bar groups")
     log(f"  correction of the perturbation code (version {PERTURBATION_VERSION}): {n} finished calculations "
-        f"whose group starts at {e0:g} eV are computed again (backup: {out.name}.before_v{PERTURBATION_VERSION})")
+        f"({', '.join(what)}) are computed again (backup: {out.name}.before_v{PERTURBATION_VERSION})")
 
 
 def _worker_init():
