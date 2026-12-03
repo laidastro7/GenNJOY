@@ -1,0 +1,36 @@
+
+reconr / %%%%%%%%%%%%%%%%%%% Reconstruct XS for neutrons %%%%%%%%%%%%%%%%%%%%%%%
+20 22
+'ENDF/B-8.1 PENDF for   8-O - 16 '/
+825 2/
+0.001/ err
+'ENDF/B-8.1:   8-O - 16 '/
+'Processed by NJOY'/
+0/
+
+broadr / %%%%%%%%%%%%%%%%%%%%%%% Doppler broaden XS %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+20 22 23
+825 1 0 0 0. /
+0.001/ errthn
+293.6
+0/
+
+thermr / %%%%%%%%%%%%%%%% Add thermal scattering data (free gas) %%%%%%%%%%%%%%%
+0 23 24
+0 825 12 1 1 0 0 1 221 1/
+293.6
+0.001 5.0
+thermr / %%%%%%%%%%%%%%%% Add thermal scattering data (bound) %%%%%%%%%%%%%%%%%%
+21 24 25
+46 825 16 1 2 1 0 1 222 1/
+293.6
+0.001 5.0
+
+acer / %%%%%%%%%%%%%%%%%%%%%%%% Write out in ACE format %%%%%%%%%%%%%%%%%%%%%%%%
+20 25 0 26 27
+2 0 1 .01/
+'ENDF/B-8.1: O_BeO processed by NJOY'/
+825 293.6 'obeo' 3 /
+8016 8017 8018 /
+222 64 223 0 1 5.0 2/
+stop

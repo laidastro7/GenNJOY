@@ -1,0 +1,3 @@
+manual_covariance/run_*/tape2*
+manual_covariance/*.endf_name
+__pycache__/

@@ -1,0 +1,169 @@
+material,kind,identical,no effect on data,non-transport data,option,options differing
+H1,neutron,38,5,4,0,
+H2,neutron,38,5,4,0,
+Li6,neutron,38,5,4,0,
+Li7,neutron,38,5,4,0,
+Be9,neutron,38,5,4,0,
+B10,neutron,38,5,4,0,
+B11,neutron,38,5,4,0,
+C12,neutron,38,5,4,0,
+C13,neutron,38,5,4,0,
+N14,neutron,38,5,4,0,
+N15,neutron,38,5,4,0,
+O16,neutron,38,5,4,0,
+O17,neutron,38,5,4,0,
+F19,neutron,38,5,4,0,
+Na23,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mg24,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mg25,neutron,38,5,4,0,
+Mg26,neutron,38,5,4,0,
+Al27,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Si28,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Si29,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Si30,neutron,45,5,4,2,purr:nsigz; purr:sigz
+P31,neutron,38,5,4,0,
+S32,neutron,45,5,4,2,purr:nsigz; purr:sigz
+S33,neutron,38,5,4,0,
+S34,neutron,38,5,4,0,
+S36,neutron,38,5,4,0,
+Cl35,neutron,38,5,4,0,
+Cl37,neutron,38,5,4,0,
+Ar36,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ar38,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ar40,neutron,45,5,4,2,purr:nsigz; purr:sigz
+K39,neutron,38,5,4,0,
+K40,neutron,38,5,4,0,
+K41,neutron,38,5,4,0,
+Ca40,neutron,38,5,4,0,
+Ca42,neutron,38,5,4,0,
+Ca43,neutron,38,5,4,0,
+Ca44,neutron,38,5,4,0,
+Ca46,neutron,38,5,4,0,
+Ca48,neutron,38,5,4,0,
+Ti46,neutron,38,5,4,0,
+Ti47,neutron,38,5,4,0,
+Ti48,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ti49,neutron,38,5,4,0,
+Ti50,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cr50,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cr52,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cr53,neutron,38,5,4,0,
+Cr54,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mn55,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Fe54,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Fe56,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Fe57,neutron,38,5,4,0,
+Fe58,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Co59,neutron,38,5,4,0,
+Ni58,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ni60,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ni61,neutron,38,5,4,0,
+Ni62,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ni64,neutron,38,5,4,0,
+Cu63,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cu65,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zn64,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zn66,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zn67,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zn68,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zn70,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ga69,neutron,38,5,4,0,
+Ga71,neutron,38,5,4,0,
+Br79,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Br81,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zr90,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zr91,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zr92,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zr94,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Zr96,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo92,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo94,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo95,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo96,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo97,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo98,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Mo100,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ag107,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ag109,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd106,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd108,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd110,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd111,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd112,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd113,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd114,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Cd116,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn112,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn114,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn115,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn116,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn117,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn118,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn119,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn120,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sn122,neutron,38,5,4,0,
+Sn124,neutron,38,5,4,0,
+Sb121,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sb123,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba130,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba132,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba134,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba135,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba136,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba137,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Ba138,neutron,38,5,4,0,
+Sm144,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sm147,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sm148,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sm149,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sm150,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sm152,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Sm154,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd152,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd154,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd155,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd156,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd157,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd158,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Gd160,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy156,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy158,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy160,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy161,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy162,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy163,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Dy164,neutron,45,5,4,2,purr:nsigz; purr:sigz
+W180,neutron,38,5,4,0,
+W182,neutron,45,5,4,2,purr:nsigz; purr:sigz
+W183,neutron,45,5,4,2,purr:nsigz; purr:sigz
+W184,neutron,45,5,4,2,purr:nsigz; purr:sigz
+W186,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Au197,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pb204,neutron,38,5,4,0,
+Pb206,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pb207,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pb208,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Bi209,neutron,38,5,4,0,
+Th232,neutron,45,5,4,2,purr:nsigz; purr:sigz
+U232,neutron,45,5,4,2,purr:nsigz; purr:sigz
+U233,neutron,45,5,4,2,purr:nsigz; purr:sigz
+U234,neutron,45,5,4,2,purr:nsigz; purr:sigz
+U235,neutron,45,5,4,2,purr:nsigz; purr:sigz
+U236,neutron,45,5,4,2,purr:nsigz; purr:sigz
+U238,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pu238,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pu239,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pu240,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pu241,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Pu242,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Am241,neutron,45,5,4,2,purr:nsigz; purr:sigz
+V50,neutron,38,5,4,0,
+V51,neutron,45,5,4,2,purr:nsigz; purr:sigz
+Np237,neutron,45,5,4,2,purr:nsigz; purr:sigz
+lwtr,thermal,40,9,0,1,thermr:nbin
+be,thermal,40,9,0,1,thermr:nbin
+poly,thermal,39,10,0,1,thermr:nbin
+grph,thermal,37,10,0,3,acer:nza; acer:zaids; thermr:nbin
+bebeo,thermal,40,9,0,1,thermr:nbin
+obeo,thermal,38,9,0,3,acer:nza; acer:zaids; thermr:nbin
+hwtr,thermal,40,9,0,1,thermr:nbin

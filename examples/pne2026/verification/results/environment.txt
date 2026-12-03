@@ -1,0 +1,4 @@
+date: 2026-12-03T20:09:47+01:00
+host: DESKTOP-H96IK3P
+cpu:  AMD Ryzen 5 PRO 5650U with Radeon Graphics
+openmc 0.15.0 | h5py 3.13.0 | numpy 2.2.6

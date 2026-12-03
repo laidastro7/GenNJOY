@@ -86,3 +86,28 @@ sandwich rule. Results: `python3 su_analyze.py --preset full` after the campaign
   uncertainty of k (sandwich rule with cross-reaction covariances, noise-bias correction), tables
   and figures.
 * `plot_covariances.py`: NJOY COVR/VIEWR plots of the covariance matrices.
+
+## 5. Verification of the input decks and data (`verification/`)
+Direct verification of GenNJOY (Reviewer 1, comment 6; Section III.A.1 and Table 3 of the article,
+Supplementary Table S5), for the 168 materials of the ICSBEP library, against the NJOY interface of
+OpenMC (`openmc.data.njoy`, OpenMC 0.15.0) and, for the covariance data, against hand-written NJOY2016
+decks. NJOY is not run for the deck and HDF5 comparisons; they need the libraries built in section 1
+(`lib_GenNJOY/`, `lib_reference/`, `lib_reference_ace/`).
+* `run_verification.sh [ICSBEP_DIR]`: runs the three steps below (about 11 min on a laptop; resumable)
+  and writes `results/environment.txt`.
+* `compare_decks.py`: captures the decks that `openmc.data.njoy` writes for each material without
+  running NJOY and compares every parameter of every module with the GenNJOY deck (NJOY2016 defaults
+  for omitted entries); each difference is classified as identical, no effect on the data,
+  non-transport (heating) data, or processing option -> `results/deck_comparison.csv`,
+  `results/deck_summary.csv`, `results/openmc_decks/`.
+* `compare_hdf5.py`: compares the HDF5 files dataset by dataset (cross sections on different grids on the
+  union grid; relative difference |a - b| / max(|a|, |b|)) -> `results/hdf5_comparison.csv`,
+  `results/hdf5_summary.csv`.
+* `recheck_transport.py`: compares again, on the union of the energy grids, the transport datasets that
+  differ by more than 1e-5 element by element -> `results/transport_recheck.csv`.
+* `manual_covariance/`: hand-written RECONR-BROADR-GROUPR-ERRORR decks for 1H, 235U and 238U
+  (`make_decks.py`, `*_manual.njoy`), `run_manual_covariance.sh`, and `compare_covariance.py`, which
+  compares the ERRORR tapes record by record with those of GenNJOY (`sensitivity/`, 600 K, 44 groups)
+  and with the CSV matrices of GenNJOY -> `manual_covariance/covariance_comparison.csv`.
+* `make_supplementary_s5.py --xlsx Supplementary_ICSBEP.xlsx`: prints the counts of Table 3 and writes the
+  sheets S5a-S5f of the supplementary workbook.

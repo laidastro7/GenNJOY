@@ -1,0 +1,338 @@
+nuclide,tape,quantity,kind,n_values,max_abs_or_rel_difference,max_abs_value
+H1,tape31,group boundaries,,45,0.000e+00,
+H1,tape31,MF3 MT1,group cross section,44,0.000e+00,
+H1,tape31,MF3 MT2,group cross section,44,0.000e+00,
+H1,tape31,MF3 MT102,group cross section,44,0.000e+00,
+H1,tape31,MF33 MT1/MT1,relative covariance,1936,0.000e+00,6.945e-05
+H1,csv,MF33 MT1/MT1,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.945e-05
+H1,tape31,MF33 MT1/MT2,relative covariance,1936,0.000e+00,6.950e-05
+H1,csv,MF33 MT1/MT2,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.950e-05
+H1,tape31,MF33 MT1/MT102,relative covariance,1936,0.000e+00,4.678e-06
+H1,csv,MF33 MT1/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.678e-06
+H1,tape31,MF33 MT2/MT2,relative covariance,1936,0.000e+00,6.955e-05
+H1,csv,MF33 MT2/MT2,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.955e-05
+H1,tape31,MF33 MT2/MT102,relative covariance,1936,0.000e+00,0.000e+00
+H1,csv,MF33 MT2/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,0.000e+00
+H1,tape31,MF33 MT102/MT102,relative covariance,1936,0.000e+00,4.605e-02
+H1,csv,MF33 MT102/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.605e-02
+H1,tape31,whole tape,identical except the title line,,,
+U235,tape31,group boundaries,,45,0.000e+00,
+U235,tape31,MF3 MT1,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT2,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT4,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT5,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT16,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT17,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT18,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT51,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT102,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT851,group cross section,44,0.000e+00,
+U235,tape31,MF3 MT852,group cross section,44,0.000e+00,
+U235,tape31,MF33 MT1/MT1,relative covariance,1936,0.000e+00,1.159e-03
+U235,csv,MF33 MT1/MT1,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.159e-03
+U235,tape31,MF33 MT1/MT2,relative covariance,1936,0.000e+00,1.457e-03
+U235,csv,MF33 MT1/MT2,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.457e-03
+U235,tape31,MF33 MT1/MT4,relative covariance,1936,0.000e+00,1.087e-03
+U235,csv,MF33 MT1/MT4,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.087e-03
+U235,tape31,MF33 MT1/MT5,relative covariance,1936,0.000e+00,9.065e-03
+U235,csv,MF33 MT1/MT5,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.065e-03
+U235,tape31,MF33 MT1/MT16,relative covariance,1936,0.000e+00,9.974e-04
+U235,csv,MF33 MT1/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.974e-04
+U235,tape31,MF33 MT1/MT17,relative covariance,1936,0.000e+00,4.406e-04
+U235,csv,MF33 MT1/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.406e-04
+U235,tape31,MF33 MT1/MT18,relative covariance,1936,0.000e+00,2.256e-04
+U235,csv,MF33 MT1/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.256e-04
+U235,tape31,MF33 MT1/MT51,relative covariance,1936,0.000e+00,8.739e-04
+U235,csv,MF33 MT1/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,8.739e-04
+U235,tape31,MF33 MT1/MT102,relative covariance,1936,0.000e+00,1.128e-03
+U235,csv,MF33 MT1/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.128e-03
+U235,tape31,MF33 MT1/MT851,relative covariance,1936,0.000e+00,1.087e-03
+U235,csv,MF33 MT1/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.087e-03
+U235,tape31,MF33 MT1/MT852,relative covariance,1936,0.000e+00,1.553e-03
+U235,csv,MF33 MT1/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.553e-03
+U235,tape31,MF33 MT2/MT2,relative covariance,1936,0.000e+00,1.859e-03
+U235,csv,MF33 MT2/MT2,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.859e-03
+U235,tape31,MF33 MT2/MT4,relative covariance,1936,0.000e+00,2.283e-03
+U235,csv,MF33 MT2/MT4,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.283e-03
+U235,tape31,MF33 MT2/MT5,relative covariance,1936,0.000e+00,2.782e-02
+U235,csv,MF33 MT2/MT5,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.782e-02
+U235,tape31,MF33 MT2/MT16,relative covariance,1936,0.000e+00,2.127e-03
+U235,csv,MF33 MT2/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.127e-03
+U235,tape31,MF33 MT2/MT17,relative covariance,1936,0.000e+00,5.040e-04
+U235,csv,MF33 MT2/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.040e-04
+U235,tape31,MF33 MT2/MT18,relative covariance,1936,0.000e+00,1.417e-04
+U235,csv,MF33 MT2/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.417e-04
+U235,tape31,MF33 MT2/MT51,relative covariance,1936,0.000e+00,1.504e-03
+U235,csv,MF33 MT2/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.504e-03
+U235,tape31,MF33 MT2/MT102,relative covariance,1936,0.000e+00,1.916e-03
+U235,csv,MF33 MT2/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.916e-03
+U235,tape31,MF33 MT2/MT851,relative covariance,1936,0.000e+00,2.283e-03
+U235,csv,MF33 MT2/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.283e-03
+U235,tape31,MF33 MT2/MT852,relative covariance,1936,0.000e+00,3.910e-03
+U235,csv,MF33 MT2/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.910e-03
+U235,tape31,MF33 MT4/MT4,relative covariance,1936,0.000e+00,1.428e+00
+U235,csv,MF33 MT4/MT4,GenNJOY CSV vs hand-written tape,1936,1.300e-07,1.428e+00
+U235,tape31,MF33 MT4/MT5,relative covariance,1936,0.000e+00,1.070e-01
+U235,csv,MF33 MT4/MT5,GenNJOY CSV vs hand-written tape,1936,3.000e-08,1.070e-01
+U235,tape31,MF33 MT4/MT16,relative covariance,1936,0.000e+00,6.384e-03
+U235,csv,MF33 MT4/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.384e-03
+U235,tape31,MF33 MT4/MT17,relative covariance,1936,0.000e+00,3.570e-03
+U235,csv,MF33 MT4/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.570e-03
+U235,tape31,MF33 MT4/MT18,relative covariance,1936,0.000e+00,1.778e-04
+U235,csv,MF33 MT4/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.778e-04
+U235,tape31,MF33 MT4/MT51,relative covariance,1936,0.000e+00,1.428e+00
+U235,csv,MF33 MT4/MT51,GenNJOY CSV vs hand-written tape,1936,1.300e-07,1.428e+00
+U235,tape31,MF33 MT4/MT102,relative covariance,1936,0.000e+00,2.874e-02
+U235,csv,MF33 MT4/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.874e-02
+U235,tape31,MF33 MT4/MT851,relative covariance,1936,0.000e+00,3.765e-02
+U235,csv,MF33 MT4/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.765e-02
+U235,tape31,MF33 MT4/MT852,relative covariance,1936,0.000e+00,4.773e-02
+U235,csv,MF33 MT4/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.773e-02
+U235,tape31,MF33 MT5/MT5,relative covariance,1936,0.000e+00,7.575e+00
+U235,csv,MF33 MT5/MT5,GenNJOY CSV vs hand-written tape,1936,1.400e-07,7.575e+00
+U235,tape31,MF33 MT5/MT16,relative covariance,1936,0.000e+00,9.468e-02
+U235,csv,MF33 MT5/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.468e-02
+U235,tape31,MF33 MT5/MT17,relative covariance,1936,0.000e+00,5.468e-02
+U235,csv,MF33 MT5/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.468e-02
+U235,tape31,MF33 MT5/MT18,relative covariance,1936,0.000e+00,1.387e-03
+U235,csv,MF33 MT5/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.387e-03
+U235,tape31,MF33 MT5/MT51,relative covariance,1936,0.000e+00,9.918e-02
+U235,csv,MF33 MT5/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.918e-02
+U235,tape31,MF33 MT5/MT102,relative covariance,1936,0.000e+00,3.915e-02
+U235,csv,MF33 MT5/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.915e-02
+U235,tape31,MF33 MT5/MT851,relative covariance,1936,0.000e+00,1.070e-01
+U235,csv,MF33 MT5/MT851,GenNJOY CSV vs hand-written tape,1936,1.000e-08,1.070e-01
+U235,tape31,MF33 MT5/MT852,relative covariance,1936,0.000e+00,1.334e-01
+U235,csv,MF33 MT5/MT852,GenNJOY CSV vs hand-written tape,1936,1.000e-08,1.334e-01
+U235,tape31,MF33 MT16/MT16,relative covariance,1936,0.000e+00,1.032e-01
+U235,csv,MF33 MT16/MT16,GenNJOY CSV vs hand-written tape,1936,5.000e-08,1.032e-01
+U235,tape31,MF33 MT16/MT17,relative covariance,1936,0.000e+00,3.059e-03
+U235,csv,MF33 MT16/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.059e-03
+U235,tape31,MF33 MT16/MT18,relative covariance,1936,0.000e+00,1.093e-04
+U235,csv,MF33 MT16/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.093e-04
+U235,tape31,MF33 MT16/MT51,relative covariance,1936,0.000e+00,3.838e-03
+U235,csv,MF33 MT16/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.838e-03
+U235,tape31,MF33 MT16/MT102,relative covariance,1936,0.000e+00,9.024e-03
+U235,csv,MF33 MT16/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.024e-03
+U235,tape31,MF33 MT16/MT851,relative covariance,1936,0.000e+00,6.384e-03
+U235,csv,MF33 MT16/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.384e-03
+U235,tape31,MF33 MT16/MT852,relative covariance,1936,0.000e+00,1.309e-02
+U235,csv,MF33 MT16/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.309e-02
+U235,tape31,MF33 MT17/MT17,relative covariance,1936,0.000e+00,1.035e-02
+U235,csv,MF33 MT17/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.035e-02
+U235,tape31,MF33 MT17/MT18,relative covariance,1936,0.000e+00,2.124e-05
+U235,csv,MF33 MT17/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.124e-05
+U235,tape31,MF33 MT17/MT51,relative covariance,1936,0.000e+00,1.287e-03
+U235,csv,MF33 MT17/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.287e-03
+U235,tape31,MF33 MT17/MT102,relative covariance,1936,0.000e+00,3.067e-03
+U235,csv,MF33 MT17/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.067e-03
+U235,tape31,MF33 MT17/MT851,relative covariance,1936,0.000e+00,3.570e-03
+U235,csv,MF33 MT17/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.570e-03
+U235,tape31,MF33 MT17/MT852,relative covariance,1936,0.000e+00,5.570e-03
+U235,csv,MF33 MT17/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.570e-03
+U235,tape31,MF33 MT18/MT18,relative covariance,1936,0.000e+00,5.488e-04
+U235,csv,MF33 MT18/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.488e-04
+U235,tape31,MF33 MT18/MT51,relative covariance,1936,0.000e+00,4.306e-04
+U235,csv,MF33 MT18/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.306e-04
+U235,tape31,MF33 MT18/MT102,relative covariance,1936,0.000e+00,1.510e-04
+U235,csv,MF33 MT18/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.510e-04
+U235,tape31,MF33 MT18/MT851,relative covariance,1936,0.000e+00,1.740e-04
+U235,csv,MF33 MT18/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.740e-04
+U235,tape31,MF33 MT18/MT852,relative covariance,1936,0.000e+00,1.729e-04
+U235,csv,MF33 MT18/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.729e-04
+U235,tape31,MF33 MT51/MT51,relative covariance,1936,0.000e+00,1.428e+00
+U235,csv,MF33 MT51/MT51,GenNJOY CSV vs hand-written tape,1936,1.300e-07,1.428e+00
+U235,tape31,MF33 MT51/MT102,relative covariance,1936,0.000e+00,2.874e-02
+U235,csv,MF33 MT51/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.874e-02
+U235,tape31,MF33 MT51/MT851,relative covariance,1936,0.000e+00,2.055e-02
+U235,csv,MF33 MT51/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.055e-02
+U235,tape31,MF33 MT51/MT852,relative covariance,1936,0.000e+00,4.773e-02
+U235,csv,MF33 MT51/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.773e-02
+U235,tape31,MF33 MT102/MT102,relative covariance,1936,0.000e+00,8.042e-02
+U235,csv,MF33 MT102/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,8.042e-02
+U235,tape31,MF33 MT102/MT851,relative covariance,1936,0.000e+00,8.627e-03
+U235,csv,MF33 MT102/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,8.627e-03
+U235,tape31,MF33 MT102/MT852,relative covariance,1936,0.000e+00,2.703e-02
+U235,csv,MF33 MT102/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.703e-02
+U235,tape31,MF33 MT851/MT851,relative covariance,1936,0.000e+00,3.951e-02
+U235,csv,MF33 MT851/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.951e-02
+U235,tape31,MF33 MT851/MT852,relative covariance,1936,0.000e+00,1.643e-02
+U235,csv,MF33 MT851/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.643e-02
+U235,tape31,MF33 MT852/MT852,relative covariance,1936,0.000e+00,6.911e-02
+U235,csv,MF33 MT852/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.911e-02
+U235,tape31,whole tape,identical except the title line,,,
+U235,tape32,group boundaries,,45,0.000e+00,
+U235,tape32,MF3 MT452,group cross section,44,0.000e+00,
+U235,tape32,MF3 MT455,group cross section,44,0.000e+00,
+U235,tape32,MF3 MT456,group cross section,44,0.000e+00,
+U235,tape32,MF33 MT452/MT452,relative covariance,1936,0.000e+00,6.801e-05
+U235,tape32,MF33 MT452/MT455,relative covariance,1936,0.000e+00,1.517e-05
+U235,tape32,MF33 MT452/MT456,relative covariance,1936,0.000e+00,6.816e-05
+U235,tape32,MF33 MT455/MT455,relative covariance,1936,0.000e+00,2.209e-03
+U235,tape32,MF33 MT455/MT456,relative covariance,1936,0.000e+00,0.000e+00
+U235,tape32,MF33 MT456/MT456,relative covariance,1936,0.000e+00,6.832e-05
+U235,tape32,whole tape,identical except the title line,,,
+U235,tape33,group boundaries,,45,0.000e+00,
+U235,tape33,MF35 MT18/MT18,relative covariance,1936,0.000e+00,4.558e-01
+U235,csv,MF35 MT18/MT18,GenNJOY CSV vs hand-written tape,1936,5.000e-08,4.558e-01
+U235,tape33,whole tape,identical except the title line,,,
+U238,tape31,group boundaries,,45,0.000e+00,
+U238,tape31,MF3 MT1,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT2,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT4,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT5,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT16,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT17,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT18,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT51,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT102,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT851,group cross section,44,0.000e+00,
+U238,tape31,MF3 MT852,group cross section,44,0.000e+00,
+U238,tape31,MF33 MT1/MT1,relative covariance,1936,0.000e+00,1.374e-03
+U238,csv,MF33 MT1/MT1,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.374e-03
+U238,tape31,MF33 MT1/MT2,relative covariance,1936,0.000e+00,2.255e-03
+U238,csv,MF33 MT1/MT2,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.255e-03
+U238,tape31,MF33 MT1/MT4,relative covariance,1936,0.000e+00,6.345e-04
+U238,csv,MF33 MT1/MT4,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.345e-04
+U238,tape31,MF33 MT1/MT5,relative covariance,1936,0.000e+00,3.100e-04
+U238,csv,MF33 MT1/MT5,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.100e-04
+U238,tape31,MF33 MT1/MT16,relative covariance,1936,0.000e+00,4.580e-04
+U238,csv,MF33 MT1/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.580e-04
+U238,tape31,MF33 MT1/MT17,relative covariance,1936,0.000e+00,2.187e-04
+U238,csv,MF33 MT1/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.187e-04
+U238,tape31,MF33 MT1/MT18,relative covariance,1936,0.000e+00,1.711e-03
+U238,csv,MF33 MT1/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.711e-03
+U238,tape31,MF33 MT1/MT51,relative covariance,1936,0.000e+00,5.387e-04
+U238,csv,MF33 MT1/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.387e-04
+U238,tape31,MF33 MT1/MT102,relative covariance,1936,0.000e+00,5.830e-04
+U238,csv,MF33 MT1/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.830e-04
+U238,tape31,MF33 MT1/MT851,relative covariance,1936,0.000e+00,7.386e-04
+U238,csv,MF33 MT1/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,7.386e-04
+U238,tape31,MF33 MT1/MT852,relative covariance,1936,0.000e+00,3.240e-04
+U238,csv,MF33 MT1/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.240e-04
+U238,tape31,MF33 MT2/MT2,relative covariance,1936,0.000e+00,4.271e-03
+U238,csv,MF33 MT2/MT2,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.271e-03
+U238,tape31,MF33 MT2/MT4,relative covariance,1936,0.000e+00,1.734e-03
+U238,csv,MF33 MT2/MT4,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.734e-03
+U238,tape31,MF33 MT2/MT5,relative covariance,1936,0.000e+00,1.251e-03
+U238,csv,MF33 MT2/MT5,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.251e-03
+U238,tape31,MF33 MT2/MT16,relative covariance,1936,0.000e+00,6.913e-04
+U238,csv,MF33 MT2/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.913e-04
+U238,tape31,MF33 MT2/MT17,relative covariance,1936,0.000e+00,6.292e-04
+U238,csv,MF33 MT2/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.292e-04
+U238,tape31,MF33 MT2/MT18,relative covariance,1936,0.000e+00,1.744e-03
+U238,csv,MF33 MT2/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.744e-03
+U238,tape31,MF33 MT2/MT51,relative covariance,1936,0.000e+00,1.734e-03
+U238,csv,MF33 MT2/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.734e-03
+U238,tape31,MF33 MT2/MT102,relative covariance,1936,0.000e+00,1.097e-03
+U238,csv,MF33 MT2/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.097e-03
+U238,tape31,MF33 MT2/MT851,relative covariance,1936,0.000e+00,8.441e-04
+U238,csv,MF33 MT2/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,8.441e-04
+U238,tape31,MF33 MT2/MT852,relative covariance,1936,0.000e+00,2.571e-04
+U238,csv,MF33 MT2/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.571e-04
+U238,tape31,MF33 MT4/MT4,relative covariance,1936,0.000e+00,2.362e-02
+U238,csv,MF33 MT4/MT4,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.362e-02
+U238,tape31,MF33 MT4/MT5,relative covariance,1936,0.000e+00,1.958e-03
+U238,csv,MF33 MT4/MT5,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.958e-03
+U238,tape31,MF33 MT4/MT16,relative covariance,1936,0.000e+00,1.475e-03
+U238,csv,MF33 MT4/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.475e-03
+U238,tape31,MF33 MT4/MT17,relative covariance,1936,0.000e+00,1.008e-03
+U238,csv,MF33 MT4/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.008e-03
+U238,tape31,MF33 MT4/MT18,relative covariance,1936,0.000e+00,9.260e-04
+U238,csv,MF33 MT4/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.260e-04
+U238,tape31,MF33 MT4/MT51,relative covariance,1936,0.000e+00,2.362e-02
+U238,csv,MF33 MT4/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.362e-02
+U238,tape31,MF33 MT4/MT102,relative covariance,1936,0.000e+00,2.257e-03
+U238,csv,MF33 MT4/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.257e-03
+U238,tape31,MF33 MT4/MT851,relative covariance,1936,0.000e+00,4.960e-03
+U238,csv,MF33 MT4/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.960e-03
+U238,tape31,MF33 MT4/MT852,relative covariance,1936,0.000e+00,1.219e-03
+U238,csv,MF33 MT4/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.219e-03
+U238,tape31,MF33 MT5/MT5,relative covariance,1936,0.000e+00,9.058e-01
+U238,csv,MF33 MT5/MT5,GenNJOY CSV vs hand-written tape,1936,5.000e-08,9.058e-01
+U238,tape31,MF33 MT5/MT16,relative covariance,1936,0.000e+00,3.641e-03
+U238,csv,MF33 MT5/MT16,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.641e-03
+U238,tape31,MF33 MT5/MT17,relative covariance,1936,0.000e+00,3.407e-03
+U238,csv,MF33 MT5/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.407e-03
+U238,tape31,MF33 MT5/MT18,relative covariance,1936,0.000e+00,1.890e-04
+U238,csv,MF33 MT5/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.890e-04
+U238,tape31,MF33 MT5/MT51,relative covariance,1936,0.000e+00,3.946e-04
+U238,csv,MF33 MT5/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.946e-04
+U238,tape31,MF33 MT5/MT102,relative covariance,1936,0.000e+00,4.435e-03
+U238,csv,MF33 MT5/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.435e-03
+U238,tape31,MF33 MT5/MT851,relative covariance,1936,0.000e+00,2.212e-03
+U238,csv,MF33 MT5/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.212e-03
+U238,tape31,MF33 MT5/MT852,relative covariance,1936,0.000e+00,2.883e-03
+U238,csv,MF33 MT5/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.883e-03
+U238,tape31,MF33 MT16/MT16,relative covariance,1936,0.000e+00,1.432e-01
+U238,csv,MF33 MT16/MT16,GenNJOY CSV vs hand-written tape,1936,3.000e-08,1.432e-01
+U238,tape31,MF33 MT16/MT17,relative covariance,1936,0.000e+00,1.594e-03
+U238,csv,MF33 MT16/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.594e-03
+U238,tape31,MF33 MT16/MT18,relative covariance,1936,0.000e+00,3.582e-04
+U238,csv,MF33 MT16/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.582e-04
+U238,tape31,MF33 MT16/MT51,relative covariance,1936,0.000e+00,4.750e-04
+U238,csv,MF33 MT16/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,4.750e-04
+U238,tape31,MF33 MT16/MT102,relative covariance,1936,0.000e+00,2.042e-03
+U238,csv,MF33 MT16/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.042e-03
+U238,tape31,MF33 MT16/MT851,relative covariance,1936,0.000e+00,1.667e-03
+U238,csv,MF33 MT16/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.667e-03
+U238,tape31,MF33 MT16/MT852,relative covariance,1936,0.000e+00,1.066e-03
+U238,csv,MF33 MT16/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.066e-03
+U238,tape31,MF33 MT17/MT17,relative covariance,1936,0.000e+00,8.699e-03
+U238,csv,MF33 MT17/MT17,GenNJOY CSV vs hand-written tape,1936,0.000e+00,8.699e-03
+U238,tape31,MF33 MT17/MT18,relative covariance,1936,0.000e+00,2.559e-04
+U238,csv,MF33 MT17/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.559e-04
+U238,tape31,MF33 MT17/MT51,relative covariance,1936,0.000e+00,3.911e-04
+U238,csv,MF33 MT17/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.911e-04
+U238,tape31,MF33 MT17/MT102,relative covariance,1936,0.000e+00,5.005e-04
+U238,csv,MF33 MT17/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.005e-04
+U238,tape31,MF33 MT17/MT851,relative covariance,1936,0.000e+00,1.141e-03
+U238,csv,MF33 MT17/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.141e-03
+U238,tape31,MF33 MT17/MT852,relative covariance,1936,0.000e+00,6.972e-05
+U238,csv,MF33 MT17/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,6.972e-05
+U238,tape31,MF33 MT18/MT18,relative covariance,1936,0.000e+00,8.988e-02
+U238,csv,MF33 MT18/MT18,GenNJOY CSV vs hand-written tape,1936,0.000e+00,8.988e-02
+U238,tape31,MF33 MT18/MT51,relative covariance,1936,0.000e+00,9.131e-04
+U238,csv,MF33 MT18/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,9.131e-04
+U238,tape31,MF33 MT18/MT102,relative covariance,1936,0.000e+00,1.974e-03
+U238,csv,MF33 MT18/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.974e-03
+U238,tape31,MF33 MT18/MT851,relative covariance,1936,0.000e+00,1.486e-03
+U238,csv,MF33 MT18/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.486e-03
+U238,tape31,MF33 MT18/MT852,relative covariance,1936,0.000e+00,1.243e-04
+U238,csv,MF33 MT18/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.243e-04
+U238,tape31,MF33 MT51/MT51,relative covariance,1936,0.000e+00,2.362e-02
+U238,csv,MF33 MT51/MT51,GenNJOY CSV vs hand-written tape,1936,0.000e+00,2.362e-02
+U238,tape31,MF33 MT51/MT102,relative covariance,1936,0.000e+00,1.145e-03
+U238,csv,MF33 MT51/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.145e-03
+U238,tape31,MF33 MT51/MT851,relative covariance,1936,0.000e+00,1.712e-03
+U238,csv,MF33 MT51/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.712e-03
+U238,tape31,MF33 MT51/MT852,relative covariance,1936,0.000e+00,5.155e-04
+U238,csv,MF33 MT51/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,5.155e-04
+U238,tape31,MF33 MT102/MT102,relative covariance,1936,0.000e+00,7.562e-02
+U238,csv,MF33 MT102/MT102,GenNJOY CSV vs hand-written tape,1936,0.000e+00,7.562e-02
+U238,tape31,MF33 MT102/MT851,relative covariance,1936,0.000e+00,3.519e-03
+U238,csv,MF33 MT102/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,3.519e-03
+U238,tape31,MF33 MT102/MT852,relative covariance,1936,0.000e+00,1.656e-02
+U238,csv,MF33 MT102/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.656e-02
+U238,tape31,MF33 MT851/MT851,relative covariance,1936,0.000e+00,1.342e-02
+U238,csv,MF33 MT851/MT851,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.342e-02
+U238,tape31,MF33 MT851/MT852,relative covariance,1936,0.000e+00,1.878e-03
+U238,csv,MF33 MT851/MT852,GenNJOY CSV vs hand-written tape,1936,0.000e+00,1.878e-03
+U238,tape31,MF33 MT852/MT852,relative covariance,1936,0.000e+00,9.034e-01
+U238,csv,MF33 MT852/MT852,GenNJOY CSV vs hand-written tape,1936,5.000e-08,9.034e-01
+U238,tape31,whole tape,identical except the title line,,,
+U238,tape32,group boundaries,,45,0.000e+00,
+U238,tape32,MF3 MT452,group cross section,44,0.000e+00,
+U238,tape32,MF3 MT455,group cross section,44,0.000e+00,
+U238,tape32,MF3 MT456,group cross section,44,0.000e+00,
+U238,tape32,MF33 MT452/MT452,relative covariance,1936,0.000e+00,6.185e-04
+U238,tape32,MF33 MT452/MT455,relative covariance,1936,0.000e+00,1.126e-05
+U238,tape32,MF33 MT452/MT456,relative covariance,1936,0.000e+00,6.296e-04
+U238,tape32,MF33 MT455/MT455,relative covariance,1936,0.000e+00,6.250e-04
+U238,tape32,MF33 MT455/MT456,relative covariance,1936,0.000e+00,0.000e+00
+U238,tape32,MF33 MT456/MT456,relative covariance,1936,0.000e+00,6.410e-04
+U238,tape32,whole tape,identical except the title line,,,
+U238,tape33,group boundaries,,45,0.000e+00,
+U238,tape33,MF35 MT18/MT18,relative covariance,1936,0.000e+00,1.078e+01
+U238,csv,MF35 MT18/MT18,GenNJOY CSV vs hand-written tape,1936,4.900e-06,1.078e+01
+U238,tape33,whole tape,identical except the title line,,,
