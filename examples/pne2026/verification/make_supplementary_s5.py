@@ -4,10 +4,10 @@ Supplementary Table S5 (Reviewer 1, Comment 6): verification of the GenNJOY inpu
 against the NJOY interface of OpenMC (openmc.data.njoy) and against hand-written NJOY decks.
 
 Reads the outputs of compare_decks.py, compare_hdf5.py, recheck_transport.py and
-manual_covariance/compare_covariance.py, prints the counts of Table 3 of the manuscript, and
+manual_covariance/compare_covariance.py, prints the counts of Table 2 of the manuscript, and
 adds (or replaces) the S5 sheets of the supplementary workbook:
 
-  S5a_summary            counts of Table 3
+  S5a_summary            counts of Table 2
   S5b_decks              deck comparison, one row per material
   S5c_deck_options       every deck parameter classified "option"
   S5d_hdf5               HDF5 comparison, one row per material
@@ -138,7 +138,7 @@ def main():
                  '  Verification of the input decks and data of GenNJOY against the NJOY interface of',
                  '  OpenMC (openmc.data.njoy, OpenMC 0.15.0) and against hand-written NJOY2016 decks;',
                  '  scripts in examples/pne2026/verification of the archived release.',
-                 '  S5a_summary            counts of Table 3 of the manuscript',
+                 '  S5a_summary            counts of Table 2 of the manuscript',
                  '  S5b_decks              parameters of the NJOY decks by category, one row per material',
                  '  S5c_deck_options       parameters that differ by processing option',
                  '  S5d_hdf5               HDF5 datasets compared, one row per material',

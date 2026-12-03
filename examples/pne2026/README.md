@@ -31,6 +31,10 @@ ENDF/B-VIII.1 with option 1 of the `gennjoy` command.
   settings (particles, batches, seed); restartable.
 * `analyze_icsbep.py`: per-model results and statistics (Supplementary Tables S1–S4).
 * `plot_fig9.py`, `plot_fig10_11.py`: Figures 9, 10, and 11 of the article (TIFF and PNG, 600 dpi).
+* `outlier_tests.py Supplementary_ICSBEP.xlsx [--write]`: tests of the origin of the 27 largest
+  deviations (|C - E| > 1000 pcm or |z| > 3): reference library (processing), LANL MCNP ENDF/B-VIII.1
+  results published by NNDC (code and model), other cases of the same evaluation; Table 4 of the article
+  and Supplementary Table S6; also prints the statistics by category of Table 3.
 * `run_icsbep_validation.sh`: runs the complete chain (clone of the models at commit `ba41bee`,
   C0 conversion, both libraries, OpenMC runs, analysis); `bash run_icsbep_validation.sh pilot` runs
   12 representative models first to estimate the computing time.
@@ -88,7 +92,7 @@ sandwich rule. Results: `python3 su_analyze.py --preset full` after the campaign
 * `plot_covariances.py`: NJOY COVR/VIEWR plots of the covariance matrices.
 
 ## 5. Verification of the input decks and data (`verification/`)
-Direct verification of GenNJOY (Reviewer 1, comment 6; Section III.A.1 and Table 3 of the article,
+Direct verification of GenNJOY (Reviewer 1, comment 6; Section III.A.1 and Table 2 of the article,
 Supplementary Table S5), for the 168 materials of the ICSBEP library, against the NJOY interface of
 OpenMC (`openmc.data.njoy`, OpenMC 0.15.0) and, for the covariance data, against hand-written NJOY2016
 decks. NJOY is not run for the deck and HDF5 comparisons; they need the libraries built in section 1
@@ -109,5 +113,5 @@ decks. NJOY is not run for the deck and HDF5 comparisons; they need the librarie
   (`make_decks.py`, `*_manual.njoy`), `run_manual_covariance.sh`, and `compare_covariance.py`, which
   compares the ERRORR tapes record by record with those of GenNJOY (`sensitivity/`, 600 K, 44 groups)
   and with the CSV matrices of GenNJOY -> `manual_covariance/covariance_comparison.csv`.
-* `make_supplementary_s5.py --xlsx Supplementary_ICSBEP.xlsx`: prints the counts of Table 3 and writes the
+* `make_supplementary_s5.py --xlsx Supplementary_ICSBEP.xlsx`: prints the counts of Table 2 and writes the
   sheets S5a-S5f of the supplementary workbook.
