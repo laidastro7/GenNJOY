@@ -1,0 +1,12 @@
+{
+ "case": "HFP_900K",
+ "t_fuel": 900,
+ "seed": 2,
+ "k": 1.1674225734025212,
+ "sigma": 6.450830906763901e-05,
+ "particles": 100000,
+ "active_batches": 2000,
+ "wall_seconds": 2650.8568000793457,
+ "core_hours": 8.836189333597819,
+ "statepoint": "statepoint.2050.h5"
+}

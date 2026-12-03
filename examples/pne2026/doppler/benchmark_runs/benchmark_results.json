@@ -1,0 +1,88 @@
+{
+ "cases": {
+  "HZP_600K": {
+   "case": "HZP_600K",
+   "t_fuel": 600,
+   "seed": 1,
+   "k": 1.176954973972246,
+   "sigma": 6.344208222052857e-05,
+   "particles": 100000,
+   "active_batches": 2000,
+   "wall_seconds": 2573.489376783371,
+   "core_hours": 8.578297922611236,
+   "statepoint": "statepoint.2050.h5"
+  },
+  "HFP_900K": {
+   "case": "HFP_900K",
+   "t_fuel": 900,
+   "seed": 2,
+   "k": 1.1674225734025212,
+   "sigma": 6.450830906763901e-05,
+   "particles": 100000,
+   "active_batches": 2000,
+   "wall_seconds": 2650.8568000793457,
+   "core_hours": 8.836189333597819,
+   "statepoint": "statepoint.2050.h5"
+  }
+ },
+ "doppler_defect_pcm": [
+  -693.7681350335287,
+  6.58629725175525
+ ],
+ "doppler_coefficient_pcm_per_K": [
+  -2.3125604501117625,
+  0.021954324172517498
+ ],
+ "reference_mcnp5_mosteller_2007": {
+  "ENDF/B-V": {
+   "k_hzp": [
+    1.17563,
+    0.00028
+   ],
+   "k_hfp": [
+    1.16636,
+    0.00027
+   ],
+   "dc": [
+    -2.25,
+    0.09
+   ]
+  },
+  "ENDF/B-VI": {
+   "k_hzp": [
+    1.17485,
+    0.00029
+   ],
+   "k_hfp": [
+    1.16542,
+    0.00027
+   ],
+   "dc": [
+    -2.3,
+    0.1
+   ]
+  },
+  "ENDF/B-VII.0": {
+   "k_hzp": [
+    1.17741,
+    0.00029
+   ],
+   "k_hfp": [
+    1.16794,
+    0.00028
+   ],
+   "dc": [
+    -2.3,
+    0.1
+   ]
+  }
+ },
+ "openmc_version": "0.15.0",
+ "cross_sections": "/mnt/d/work_ubuntu/GenNJOY/examples/pne2026/doppler/library_benchmark/cross_sections.xml",
+ "python": "3.10.20",
+ "cpu": "AMD Ryzen 5 PRO 5650U with Radeon Graphics",
+ "threads_last": 12,
+ "total_wall_time": "1 h 27 min",
+ "total_core_hours": 17.41,
+ "written": "2026-12-03T17:04:16+01:00"
+}

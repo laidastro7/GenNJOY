@@ -46,6 +46,13 @@ ENDF/B-VIII.1 with option 1 of the `gennjoy` command.
   (550-650 K and 850-950 K in 10 K steps) and the other nuclides at 600 K.
 * `mosteller_doppler.py`: OpenMC model of the Mosteller pin cell, the 22 calculations, and the
   two-point and least-squares Doppler coefficients.
+* Doppler-defect benchmark with the exact specification of Mosteller (UO2 3.1 wt%, fuel at 600 K
+  and 900 K, 1400 ppm boron; atom densities of mit-crpg/benchmarks doppler-defect), for the
+  comparison with the published MCNP5 values (LA-UR-07-0922):
+  `bash prepare_benchmark.sh` (GenNJOY library with U234-U238 and O16 at 600 and 900 K ->
+  `library_benchmark/`), then `python3 mosteller_benchmark.py` (resumable: stop with Ctrl+C and run
+  the same command again; `--status` shows the progress and the remaining time). Results in
+  `benchmark_runs/benchmark_results.csv`.
 
 ## 3. Covariance processing (`covariance/`)
 * `covariance_process_batch.i`, `groups.i` (70 groups), `flux.i` (OpenMC pin-cell spectrum used as

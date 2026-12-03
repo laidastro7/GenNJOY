@@ -1,0 +1,12 @@
+{
+ "case": "HZP_600K",
+ "t_fuel": 600,
+ "seed": 1,
+ "k": 1.176954973972246,
+ "sigma": 6.344208222052857e-05,
+ "particles": 100000,
+ "active_batches": 2000,
+ "wall_seconds": 2573.489376783371,
+ "core_hours": 8.578297922611236,
+ "statepoint": "statepoint.2050.h5"
+}

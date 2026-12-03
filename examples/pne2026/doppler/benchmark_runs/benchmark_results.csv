@@ -1,0 +1,8 @@
+quantity,value,sigma,unit
+k_HZP (fuel 600 K),1.176955,0.000063,
+k_HFP (fuel 900 K),1.167423,0.000065,
+Doppler defect,-693.77,6.59,pcm
+Doppler coefficient,-2.3126,0.0220,pcm/K
+difference to MCNP5 ENDF/B-V (-2.25 +/- 0.09),-0.0626,0.0926,pcm/K (z = -0.68)
+difference to MCNP5 ENDF/B-VI (-2.3 +/- 0.1),-0.0126,0.1024,pcm/K (z = -0.12)
+difference to MCNP5 ENDF/B-VII.0 (-2.3 +/- 0.1),-0.0126,0.1024,pcm/K (z = -0.12)

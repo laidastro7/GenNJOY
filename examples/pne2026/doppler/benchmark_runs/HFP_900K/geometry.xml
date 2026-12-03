@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<geometry>
+  <cell id="5" material="6" name="fuel" region="-10 13 -14 15 -16 17 -18" universe="2"/>
+  <cell id="6" material="void" name="gap" region="10 -11 13 -14 15 -16 17 -18" universe="2"/>
+  <cell id="7" material="5" name="cladding" region="11 -12 13 -14 15 -16 17 -18" universe="2"/>
+  <cell id="8" material="4" name="water" region="12 13 -14 15 -16 17 -18" universe="2"/>
+  <surface coeffs="0.0 0.0 0.39433" id="10" type="z-cylinder"/>
+  <surface coeffs="0.0 0.0 0.40226" id="11" type="z-cylinder"/>
+  <surface coeffs="0.0 0.0 0.45972" id="12" type="z-cylinder"/>
+  <surface boundary="reflective" coeffs="-0.63339" id="13" type="x-plane"/>
+  <surface boundary="reflective" coeffs="0.63339" id="14" type="x-plane"/>
+  <surface boundary="reflective" coeffs="-0.63339" id="15" type="y-plane"/>
+  <surface boundary="reflective" coeffs="0.63339" id="16" type="y-plane"/>
+  <surface boundary="reflective" coeffs="-10.0" id="17" type="z-plane"/>
+  <surface boundary="reflective" coeffs="10.0" id="18" type="z-plane"/>
+</geometry>

@@ -1,0 +1,5 @@
+library_benchmark/
+_gennjoy_benchmark/
+benchmark_runs/*/*.h5
+*.log
+__pycache__/
