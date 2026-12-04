@@ -158,8 +158,8 @@ Contributions are welcome! If you have suggestions for improvements or new featu
 * Open a Pull Request.
 
 ## 📌 Versions and reproducibility
-The results of Yahiaoui et al., *Progress in Nuclear Energy* (2026), were obtained with GenNJOY **vX.Y.Z**
-(archived on Zenodo: https://doi.org/10.5281/zenodo.XXXXXXX), NJOY2016.78, OpenMC 0.15.0, Python 3.10
+The results of Yahiaoui et al., *Progress in Nuclear Energy* (2026), were obtained with GenNJOY **v1.1.0**
+(archived on Zenodo: https://doi.org/10.5281/zenodo.24818965), NJOY2016.78, OpenMC 0.15.0, Python 3.10
 and ENDF/B-VIII.1. The inputs and scripts are in [`examples/pne2026`](examples/pne2026).
 Every release is tagged (`git tag`) and archived on Zenodo; please cite the release you used (see `CITATION.cff`).
 
