@@ -1,9 +1,8 @@
 cff-version: 1.2.0
 message: "If you use GenNJOY, please cite the software release and the accompanying article."
 title: "GenNJOY: Automated NJOY2016-based nuclear data processing for OpenMC with sensitivity and uncertainty tools"
-version: "X.Y.Z"            # updated at each release
-doi: "10.5281/zenodo.XXXXXXX"   # concept DOI assigned by Zenodo
-date-released: "2026-MM-DD"
+version: "1.1.0"
+date-released: "2026-12-04"
 license: GPL-3.0-only
 repository-code: "https://github.com/laidastro7/GenNJOY"
 type: software
