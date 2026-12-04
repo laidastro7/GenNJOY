@@ -121,3 +121,7 @@ decks. NJOY is not run for the deck and HDF5 comparisons; they need the librarie
   and with the CSV matrices of GenNJOY -> `manual_covariance/covariance_comparison.csv`.
 * `make_supplementary_s5.py --xlsx Supplementary_ICSBEP.xlsx`: prints the counts of Table 2 and writes the
   sheets S5a-S5f of the supplementary workbook.
+* `manual_covariance/covariance_checks_manual.csv`: checks of the hand-written ERRORR tapes (module
+  `gennjoy/covariance_checks.py`); they give the same remarks as the GenNJOY tapes of Section III.C
+  (`verification/results/covariance_checks_gennjoy_600K.csv`, written by
+  `python -m gennjoy.covariance_checks sensitivity/covariance_600K <output.csv>`).

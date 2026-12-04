@@ -15,6 +15,10 @@ try:
 except ImportError:  # running as a script from the package folder
     import errorr_reader
 try:
+    from gennjoy import covariance_checks
+except ImportError:
+    import covariance_checks
+try:
     from gennjoy import scheduling
 except ImportError:
     import scheduling
@@ -469,6 +473,24 @@ class CovarianceProcessor:
                         errorr_reader.export_csv(str(src), str(csv_dir / iso))
             except Exception as e:
                 with self.lock: Logger.warn(f"[{iso}] CSV export failed: {e}")
+
+            # Checks of the processed matrices: symmetry, variances, positive
+            # semi-definiteness, |rho| <= 1 and, for MF35, rows summing to zero
+            try:
+                rows = []
+                for src in [cov_dir / f"{iso}.coverx", cov_dir / f"{iso}_mf31.errorr", cov_dir / f"{iso}_mf35.errorr"]:
+                    if src.exists():
+                        rows += covariance_checks.check_tape(src)
+                if rows:
+                    covariance_checks.write_rows(rows, cov_dir / f"{iso}_covariance_checks.csv")
+                    bad = [r for r in rows if r["status"] != "ok"]
+                    with self.lock:
+                        Logger.info(f"[{iso}] Covariance checks: {len(rows)} blocks, {len(bad)} with remarks "
+                                    f"({iso}_covariance_checks.csv)")
+                        for r in bad:
+                            Logger.warn(f"[{iso}] MF{r['mf']} MT{r['mt']}/{r['mt1']}: {r['status']}")
+            except Exception as e:
+                with self.lock: Logger.warn(f"[{iso}] Covariance checks failed: {e}")
 
             for tape, tag in (("tape81", "mf31"), ("tape82", "mf35")):
                 if plot_active and (work_dir / tape).exists():

@@ -27,7 +27,7 @@
 * **⚡ Parallel Processing:** Full utilization of multi-core CPU architectures to accelerate NJOY execution batches.
 * **🔄 Automated Conversion:** Seamless conversion of generated ACE files into OpenMC-compatible HDF5 libraries.
 * **🎯 Exact Group-wise Perturbation:** Create perturbed HDF5 libraries for sensitivity analysis: reaction cross sections, fission neutron multiplicities (total, prompt, delayed nu; MT 452/456/455) and the prompt fission spectrum (MT 1018, renormalised). The perturbation acts on the data that OpenMC uses in transport: redundant reactions are expanded into their non-redundant components (e.g. MT=4 → MT=51–91) and the redundant sums kept consistent, points are inserted at the group boundaries so that the change is an exact step at every temperature, the total nu used to create fission sites is kept equal to prompt + delayed, unresolved-resonance probability tables are handled, and a perturbation of MT=2 is also applied to the S(alpha,beta) data of the bound nuclide. Every perturbed file is checked against the original one (JSON report).
-* **📊 Covariance Processing:** Multigroup covariance matrices for cross sections (MF33), nu (MF31) and fission spectra (MF35) with ERRORR, CSV export, and correlation plots (PDF/PS) with COVR/VIEWR.
+* **📊 Covariance Processing:** Multigroup covariance matrices for cross sections (MF33), nu (MF31) and fission spectra (MF35) with ERRORR, CSV export, and correlation plots (PDF/PS) with COVR/VIEWR. Every processed matrix is checked automatically (symmetry, negative variances, positive semi-definiteness, correlation coefficients |rho| <= 1, and for MF35 rows of the absolute covariance summing to zero); the results are written to `<nuclide>_covariance_checks.csv` and defects to the log, without modifying the matrices.
 * **🗂️ xsdir Management:** Automatic merging and updating of `xsdir` files to ensure data consistency across the pipeline.
 * **🛠️ Interactive CLI:** A user-friendly Command Line Interface (CLI) that eliminates the need for manual script handling.
 
@@ -119,6 +119,7 @@ GenNJOY/
 │   ├── fission_perturbation.py      # Group-wise perturbation of nu (MT 452/455/456) and chi (MT 1018)
 │   ├── group_structures.py          # Well-known group structures and writer of inputs/groups.i (option 7)
 │   ├── errorr_reader.py             # Reader/CSV export of ERRORR covariance output (MF31/33/35)
+│   ├── covariance_checks.py         # Checks of the ERRORR matrices (symmetry, PSD, |rho|<=1, MF35 sum to zero)
 │   ├── run_covariance_processing.py # Multi-core covariance matrix processing & plotting
 │   ├── run_neutron_processing.py    # Orchestrates incident neutron data processing
 │   ├── run_tsl_processing.py        # Orchestrates thermal scattering processing
