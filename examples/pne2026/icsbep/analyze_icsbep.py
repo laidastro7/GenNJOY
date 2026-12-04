@@ -96,7 +96,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--catalog', default='case_catalog_394.csv')
-    p.add_argument('--a', required=True, help='results CSV of library A (GenNJOY)')
+    p.add_argument('--a', required=True, nargs='+',
+                   help='results CSV(s) of library A (GenNJOY); for a case present '
+                        'in several files the last file wins')
     p.add_argument('--b', required=True, nargs='+',
                    help='results CSV(s) of library B (reference); for a case present '
                         'in several files the last file wins')
@@ -107,7 +109,9 @@ def main():
     os.makedirs(a.out, exist_ok=True)
 
     cat = list(csv.DictReader(open(a.catalog)))
-    ra, rb = read_results(a.a), {}
+    ra, rb = {}, {}
+    for f in a.a:
+        ra.update(read_results(f))
     for f in a.b:
         rb.update(read_results(f))
     LA, LB = a.label_a, a.label_b

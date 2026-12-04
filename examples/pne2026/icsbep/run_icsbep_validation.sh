@@ -13,6 +13,7 @@
 #     reference  OpenMC's openmc.data.njoy on the same ENDF files       -> ./lib_reference
 #     runs       OpenMC runs of the 394 cases with both libraries        -> results_*.csv
 #     ch2        reference library with NJOY/ACE c_H_in_CH2, rerun of the 16 CH2 cases
+#     fix        corrected model of mix-met-fast-007/case-20, rerun with both libraries
 #     analyze    tables S1–S4, statistics, figures                       -> ./analysis
 # =============================================================================
 set -u
@@ -39,6 +40,25 @@ step_clone () {
   git -C benchmarks checkout -q ba41bee && echo "benchmarks at $(git -C benchmarks rev-parse --short HEAD)"
   # ENDF/B-VIII.1 has no elemental carbon: C0 -> C12 + C13 (natural abundance)
   python3 convert_C0.py benchmarks/icsbep
+  correct_models
+}
+
+# mix-met-fast-007/case-20: outer radius of the HEU shell 5.6104 cm in the repository model,
+# 5.1604 cm (transposed digits; the other cores use 5.1613-5.1655 cm). See the article,
+# Section III.A.4: with 5.1604 cm, k agrees with the LANL MCNP ENDF/B-VIII.1 result.
+correct_models () {
+  local g=benchmarks/icsbep/mix-met-fast-007/openmc/case-20/geometry.xml
+  if grep -q '0. 0. 0. 5.6104' "$g"; then
+    sed -i 's/0\. 0\. 0\. 5\.6104/0. 0. 0. 5.1604/' "$g" && echo "corrected: $g (5.6104 -> 5.1604 cm)"
+  fi
+  grep -q '0. 0. 0. 5.1604' "$g" || { echo "correction of $g failed"; return 1; }
+}
+
+step_fix () {
+  correct_models || return 1
+  echo "mix-met-fast-007/case-20" > fixed_cases.txt
+  run_lib GenNJOY   lib_GenNJOY   fixed_cases.txt results_GenNJOY_corrected.csv
+  run_lib Reference lib_reference fixed_cases.txt results_Reference_corrected.csv
 }
 
 step_gennjoy () {
@@ -100,9 +120,12 @@ step_ch2 () {
 }
 
 step_analyze () {
+  A="results_GenNJOY.csv"
+  [ -f results_GenNJOY_corrected.csv ] && A="$A results_GenNJOY_corrected.csv"
   B="results_Reference.csv"
   [ -f results_Reference_CH2ace.csv ] && B="$B results_Reference_CH2ace.csv"
-  python3 analyze_icsbep.py --catalog case_catalog_394.csv --a results_GenNJOY.csv \
+  [ -f results_Reference_corrected.csv ] && B="$B results_Reference_corrected.csv"
+  python3 analyze_icsbep.py --catalog case_catalog_394.csv --a $A \
     --b $B --label-a GenNJOY --label-b Reference --out analysis
   # as built by OpenMC defaults (kept for the response to the reviewer)
   python3 analyze_icsbep.py --catalog case_catalog_394.csv --a results_GenNJOY.csv \
@@ -110,7 +133,7 @@ step_analyze () {
 }
 
 case "${1:-}" in
-  clone|gennjoy|reference|runs|ch2|analyze) "step_$1" ;;
+  clone|gennjoy|reference|runs|ch2|fix|analyze) "step_$1" ;;
   pilot) step_clone; [ -f lib_GenNJOY/cross_sections.xml ] || step_gennjoy
          [ -f lib_reference/cross_sections.xml ] || step_reference; step_pilot ;;
   all)   step_clone; [ -f lib_GenNJOY/cross_sections.xml ] || step_gennjoy

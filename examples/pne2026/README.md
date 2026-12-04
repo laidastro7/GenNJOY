@@ -31,10 +31,16 @@ ENDF/B-VIII.1 with option 1 of the `gennjoy` command.
   settings (particles, batches, seed); restartable.
 * `analyze_icsbep.py`: per-model results and statistics (Supplementary Tables S1–S4).
 * `plot_fig9.py`, `plot_fig10_11.py`: Figures 9, 10, and 11 of the article (TIFF and PNG, 600 dpi).
-* `outlier_tests.py Supplementary_ICSBEP.xlsx [--write]`: tests of the origin of the 27 largest
+* `outlier_tests.py Supplementary_ICSBEP.xlsx [--write]`: tests of the origin of the 26 largest
   deviations (|C - E| > 1000 pcm or |z| > 3): reference library (processing), LANL MCNP ENDF/B-VIII.1
   results published by NNDC (code and model), other cases of the same evaluation; Table 4 of the article
   and Supplementary Table S6; also prints the statistics by category of Table 3.
+* Corrected model: in `mix-met-fast-007/case-20` of the mit-crpg repository, the outer radius of the HEU
+  shell is 5.6104 cm; it is corrected to 5.1604 cm (transposed digits; the other plutonium cores use
+  5.1613-5.1655 cm), after which k agrees with the LANL MCNP ENDF/B-VIII.1 result (Section III.A.4 of the
+  article). `run_icsbep_validation.sh` applies the correction after the clone; `bash run_icsbep_validation.sh fix`
+  applies it to an existing clone and reruns the case with both libraries (`results_*_corrected.csv`, used by
+  `analyze`).
 * `run_icsbep_validation.sh`: runs the complete chain (clone of the models at commit `ba41bee`,
   C0 conversion, both libraries, OpenMC runs, analysis); `bash run_icsbep_validation.sh pilot` runs
   12 representative models first to estimate the computing time.
