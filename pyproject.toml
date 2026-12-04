@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gennjoy"
-version = "1.1.0"
+version = "1.1.1"
 description = "Automated Nuclear Data Processing Framework (NJOY + OpenMC)"
 authors = [
   { name="Dr. Mohamed Laid YAHIAOUI et al.", email="m.yahiaoui@univ-batna2.dz" },

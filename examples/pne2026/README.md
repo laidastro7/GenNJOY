@@ -1,11 +1,12 @@
 # Inputs for the results of Yahiaoui et al., Progress in Nuclear Energy (2026)
 
 This folder contains everything needed to reproduce the results reported in the article
-with GenNJOY release **v1.1.0** (archived at https://doi.org/10.5281/zenodo.24818965).
+with GenNJOY release **v1.1.1** (all releases are archived at https://doi.org/10.5281/zenodo.24818964,
+which lists the DOI of each version).
 
 | Item | Version used |
 |---|---|
-| GenNJOY | v1.1.0 (commit `81d4f7c`) |
+| GenNJOY | v1.1.1 (git tag `v1.1.1`) |
 | NJOY2016 | 2016.78 (3 Feb 2025) |
 | OpenMC (executable and Python API) | 0.15.0 (git 84fb85977f46) |
 | Python | 3.10.20 |

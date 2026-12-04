@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="gennjoy",
-    version="1.1.0",
+    version="1.1.1",
     description="Automated Nuclear Data Processing Framework (NJOY + OpenMC)",
     author="Dr. Mohamed Laid YAHIAOUI et al.",
     license="GPL-3.0-only",
